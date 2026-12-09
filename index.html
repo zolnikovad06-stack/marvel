@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Судный день</title>
+<meta name="description" content="Неофициальный фанатский сайт: Мстители — Судный день, 18 декабря 2026">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#05030c;--fg:#f3f1ff;--mut:#b4afd2;--line:rgba(255,255,255,.16);--glass:rgba(14,10,32,.62);--disp:Oswald,Impact,"Arial Narrow",sans-serif;--body:Manrope,system-ui,"Segoe UI",Arial,sans-serif;--c:#a35bff;--rgb:163,91,255}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.6 var(--body);overflow-x:hidden;-webkit-text-size-adjust:100%}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));position:relative;z-index:3}
+/* ---------- WORLD ---------- */
+#world{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--bg);pointer-events:none}
+.scene{position:absolute;inset:-7%;opacity:0;transition:opacity 1.3s ease;transform:scale(var(--z,1));will-change:opacity,transform}
+.scene.on{opacity:1}
+.scene:not(.on) *{animation-play-state:paused!important}
+.scene img.f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
+.rst{background:var(--glass);border:1px solid var(--line);border-radius:999px;color:var(--fg);font-size:.9rem;font-weight:600;padding:12px 22px;margin:18px 0 34px}.rst:hover{border-color:#fff}
+#veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(125% 100% at 50% 45%,rgba(5,3,12,0),rgba(5,3,12,.55)),linear-gradient(180deg,rgba(5,3,12,.35),rgba(5,3,12,.12) 40%,rgba(5,3,12,.4))}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+.neb{position:absolute;border-radius:50%;opacity:.35;animation:drift 18s ease-in-out infinite alternate}
+.n1{width:60vmax;height:60vmax;left:-15vmax;top:-10vmax;background:radial-gradient(circle,rgba(163,91,255,.55),transparent 65%)}
+.n2{width:55vmax;height:55vmax;right:-18vmax;top:10vmax;background:radial-gradient(circle,rgba(58,168,255,.5),transparent 65%);animation-duration:23s}
+.n3{width:45vmax;height:45vmax;left:20vw;bottom:-22vmax;background:radial-gradient(circle,rgba(255,51,85,.38),transparent 65%);animation-duration:27s}
+@keyframes drift{to{transform:translate3d(6vmax,4vmax,0) scale(1.15)}}
+.kb{animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.14) translate3d(-2%,-2%,0)}}
+.cl1{animation:cl1 38s linear infinite alternate;opacity:.9}
+.cl2{animation:cl2 52s linear infinite alternate;opacity:.55;mix-blend-mode:screen;transform:scaleX(-1)}
+@keyframes cl1{from{transform:scale(1.15) translate3d(-3%,0,0)}to{transform:scale(1.3) translate3d(3%,-3%,0)}}
+@keyframes cl2{from{transform:scaleX(-1) scale(1.3) translate3d(3%,3%,0)}to{transform:scaleX(-1) scale(1.15) translate3d(-3%,0,0)}}
+.zap{position:absolute;inset:0;background:radial-gradient(60% 50% at 30% 30%,rgba(45,255,157,.55),transparent 70%);opacity:0;animation:zap 6s steps(1) infinite}
+.zap.b{background:radial-gradient(50% 50% at 75% 60%,rgba(120,255,200,.5),transparent 70%);animation-delay:2.7s}
+@keyframes zap{0%,6%,12%,100%{opacity:0}2%,8%{opacity:.9}10%{opacity:.35}}
+.smoke{position:absolute;border-radius:50%;animation:drift 14s ease-in-out infinite alternate;opacity:1}
+.sm1{width:70vmax;height:70vmax;left:-20vmax;top:-20vmax;background:radial-gradient(circle,rgba(255,40,70,.95),rgba(150,0,40,.5) 45%,transparent 70%)}
+.sm2{width:60vmax;height:60vmax;right:-20vmax;bottom:-25vmax;background:radial-gradient(circle,rgba(255,60,90,.85),rgba(120,0,40,.45) 50%,transparent 72%);animation-duration:19s}
+.sm3{width:40vmax;height:40vmax;left:30vw;top:20vh;background:radial-gradient(circle,rgba(200,20,60,.5),transparent 65%);animation-duration:23s}
+.sm-g1{left:-10vmax;top:-10vmax;width:65vmax;height:65vmax;background:radial-gradient(circle,rgba(45,255,157,.45),transparent 65%)}
+.sm-g2{right:-15vmax;bottom:-20vmax;width:60vmax;height:60vmax;background:radial-gradient(circle,rgba(70,220,120,.4),transparent 65%);animation-duration:21s}
+.ember{position:absolute;bottom:-10px;width:5px;height:5px;border-radius:50%;background:#ffb347;box-shadow:0 0 10px 3px rgba(255,138,36,.9);animation:rise linear infinite}
+@keyframes rise{from{transform:translate3d(0,0,0);opacity:0}10%{opacity:1}to{transform:translate3d(30px,-110vh,0);opacity:0}}
+.flash{position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 20%,rgba(190,140,255,.7),transparent 70%);opacity:0;animation:zap 7s steps(1) infinite}
+.glint{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffe27a;box-shadow:0 0 12px 4px rgba(255,210,58,.8);animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.1;transform:scale(.4)}}
+/* ---------- HUD ---------- */
+#hud{position:fixed;left:0;right:0;top:0;z-index:50;padding:calc(env(safe-area-inset-top,0px) + 6px) max(12px,env(safe-area-inset-right,0px)) 6px max(12px,env(safe-area-inset-left,0px));background:linear-gradient(180deg,rgba(5,3,12,.97),rgba(5,3,12,.94) 88%,transparent)}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:1240px;margin:0 auto}
+.logo{font:700 1.05rem var(--disp);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;white-space:nowrap;color:#fff;text-shadow:0 0 14px rgba(180,170,255,.6)}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.links::-webkit-scrollbar{display:none}
+.links a{font:500 .72rem var(--disp);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--mut);padding:7px 10px;border-radius:99px;white-space:nowrap;border:1px solid transparent;transition:.2s}
+.links a:hover,.links a.act{color:#fff;border-color:var(--line);background:rgba(255,255,255,.06)}
+.gaunt{display:flex;gap:7px;align-items:center}
+@keyframes pop{40%{transform:scale(1.7)}}
+.eggc{font:500 .72rem var(--disp);letter-spacing:.08em;color:var(--mut);padding:5px 9px;border:1px solid var(--line);border-radius:99px;white-space:nowrap}
+.hidesm{display:flex}
+@media (max-width:760px){.hrow{flex-wrap:wrap}.links{order:3;width:100%}.logo{font-size:.95rem}}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);z-index:70;width:min(92vw,460px);padding:14px 18px;border-radius:16px;background:rgba(14,10,32,.94);border:1px solid var(--c,#fff);box-shadow:0 0 30px rgba(var(--rgb,255,255,255),.4);opacity:0;pointer-events:none;transition:.4s;font-size:.92rem}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast b{font:700 1.05rem var(--disp);letter-spacing:.06em;text-transform:uppercase;display:block;color:var(--c)}
+/* ---------- TYPE ---------- */
+.kick{font:500 .78rem var(--disp);letter-spacing:.3em;text-transform:uppercase;color:var(--c);display:inline-flex;align-items:center;gap:10px}
+.kick::before{content:"";width:28px;height:1px;background:var(--c);box-shadow:0 0 8px var(--c)}
+.lead{font-size:clamp(1.05rem,2.3vw,1.3rem);color:#e5e1ff;max-width:46rem}
+.rv{opacity:0;transform:translate3d(0,40px,0) scale(.97);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* ---------- SECTIONS ---------- */
+.sec{position:relative;overflow-x:clip;padding:clamp(70px,13vh,140px) 0}
+.sec>.wrap{display:block}
+.hero{min-height:100svh;display:flex;align-items:center;padding-top:130px;text-align:center}
+.hero .sub{margin:24px auto 0;max-width:40rem;font-size:clamp(1rem,2.4vw,1.25rem);color:#dcd8f8}
+.count{display:flex;gap:10px;justify-content:center;margin:28px 0}
+.count div{min-width:74px;padding:10px 8px;border:1px solid var(--line);border-radius:14px;background:var(--glass)}
+.count b{display:block;font:700 clamp(1.6rem,6vw,2.4rem) var(--disp);line-height:1}
+.count span{font:500 .62rem var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-block;font:700 .92rem var(--disp);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:15px 28px;border-radius:99px;border:1px solid #fff;background:#fff;color:#0a0618;box-shadow:0 0 28px rgba(255,255,255,.3);transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 44px rgba(255,255,255,.6)}
+.btn.ghost{background:rgba(255,255,255,.05);color:#fff;border-color:rgba(255,255,255,.4);box-shadow:none}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
+.hero .kick::before{display:none}
+.kick,.lead{text-shadow:0 2px 12px rgba(0,0,0,.85)}
+.hint{margin-top:22px;font:500 .72rem var(--disp);letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+/* chapter */
+.cause{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px;font:500 .8rem var(--disp);letter-spacing:.14em;text-transform:uppercase;color:#fff}
+.cause span{padding:6px 12px;border-radius:99px;border:1px solid rgba(var(--rgb),.7);background:rgba(var(--rgb),.18)}
+.steps{display:grid;gap:22px;margin-top:40px}
+.step{display:grid;grid-template-columns:1fr;gap:0;border-radius:20px;overflow:hidden;background:var(--glass);border:1px solid rgba(var(--rgb),.4);box-shadow:0 0 36px rgba(var(--rgb),.16),inset 0 0 0 1px rgba(255,255,255,.04);position:relative}
+.step .pic{position:relative;min-height:220px;background:#0b0818}
+.step .pic img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.step .tx{padding:22px 22px 24px}
+.tag{display:inline-block;font:500 .66rem var(--disp);letter-spacing:.22em;text-transform:uppercase;padding:4px 10px;border:1px solid rgba(var(--rgb),.6);border-radius:99px;color:var(--c);margin-bottom:10px}
+.step h4,.gl h4,.card h4{font:700 clamp(1.25rem,3vw,1.7rem)/1.1 var(--disp);letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px}
+.step p,.gl p,.card p{margin:0 0 8px;color:#e1ddfa}
+@media (min-width:860px){.step{grid-template-columns:1.05fr 1fr}.step:nth-child(even) .pic{order:2}.step .pic{min-height:300px}.step .tx{display:flex;flex-direction:column;justify-content:center;padding:34px}}
+.step+.step::before{content:"↓";position:absolute;top:-22px;left:50%;font:700 1.2rem var(--disp);color:var(--c);text-shadow:0 0 12px var(--c);transform:translateX(-50%);line-height:22px}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px;gap:6px;border:2px dashed rgba(var(--rgb),.7);margin:10px;border-radius:14px;inset:0;background:radial-gradient(circle at 50% 40%,rgba(var(--rgb),.28),transparent 70%);animation:phg 3s ease-in-out infinite;font:500 .85rem var(--disp);letter-spacing:.16em;text-transform:uppercase;color:#fff}
+.ph b{font-size:1.6rem}
+.ph small{font:400 .8rem var(--body);text-transform:none;letter-spacing:0;color:var(--mut)}
+@keyframes phg{50%{box-shadow:inset 0 0 40px rgba(var(--rgb),.5)}}
+.know{margin-top:36px;padding:16px 18px;border-radius:16px;border:1px solid rgba(var(--rgb),.5);border-left:4px solid var(--c);background:linear-gradient(90deg,rgba(var(--rgb),.2),rgba(var(--rgb),.05));box-shadow:0 0 30px rgba(var(--rgb),.18)}
+.know b{display:block;font:500 .72rem var(--disp);letter-spacing:.22em;text-transform:uppercase;color:var(--c);margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+.chip{font:500 .74rem var(--disp);letter-spacing:.1em;text-transform:uppercase;padding:5px 11px;border-radius:99px;border:1px solid var(--cc);color:#fff;box-shadow:0 0 12px -2px var(--cc);background:rgba(0,0,0,.35)}
+.tree{width:100%;max-width:300px;margin-top:8px}
+.xv{display:flex;gap:10px;margin-top:8px}.xv div{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);font-size:.88rem}.xv b{display:block;font:700 .9rem var(--disp);letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+/* doom */
+.cards{display:grid;gap:16px;margin-top:34px}
+@media (min-width:760px){.cards{grid-template-columns:repeat(2,1fr)}.cards .wide{grid-column:1/-1}}
+.gl,.card{padding:20px;border-radius:18px;background:var(--glass);border:1px solid rgba(var(--rgb),.42);box-shadow:0 0 28px rgba(var(--rgb),.15);position:relative}
+.gl .no,.card .no{font:500 .68rem var(--disp);letter-spacing:.24em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
+.fan{margin-top:20px;padding:20px;border-radius:18px;border:1px dashed rgba(255,210,58,.7);background:linear-gradient(120deg,rgba(255,210,58,.14),rgba(45,255,157,.1))}
+.fan b{font:500 .72rem var(--disp);letter-spacing:.22em;text-transform:uppercase;color:#ffd23a}
+/* map */
+.metro{position:relative;margin-top:34px;padding-left:34px}
+.metro::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:4px;border-radius:4px;background:rgba(255,255,255,.28);box-shadow:0 0 14px rgba(255,255,255,.25)}
+.stat{position:relative;margin-bottom:12px}
+.stat::before{content:"";position:absolute;left:-30px;top:18px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--c);box-shadow:0 0 14px var(--c)}
+.stat>button{width:100%;text-align:left;display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;background:var(--glass);border:1px solid rgba(var(--rgb),.4);transition:.25s}
+.stat>button:hover,.stat.open>button{box-shadow:0 0 24px rgba(var(--rgb),.4);border-color:var(--c)}
+.stat .yr{font:700 1rem var(--disp);color:var(--c);min-width:58px;letter-spacing:.06em}
+.stat .tt{font:600 1rem/1.25 var(--body);flex:1}
+.stat .ar{transition:.3s;color:var(--mut)}
+.stat.open .ar{transform:rotate(90deg)}
+.stat .body{display:none;margin-top:8px;border-radius:14px;overflow:hidden;background:var(--glass);border:1px solid rgba(var(--rgb),.35)}
+.stat.open .body{display:block}
+.stat .body .pic{position:relative;height:200px;background:#0b0818}
+.stat .body .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stat .body p{margin:0;padding:14px 16px}
+/* heroes */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0}
+.tab{font:500 .78rem var(--disp);letter-spacing:.12em;text-transform:uppercase;padding:9px 15px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+.tab.on{border-color:var(--c);box-shadow:0 0 18px rgba(var(--rgb),.6);background:rgba(var(--rgb),.2)}
+.hgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:700px){.hgrid{grid-template-columns:repeat(4,1fr);gap:16px}}
+.hc{text-align:left;padding:0;border-radius:16px;overflow:hidden;background:var(--glass);border:1px solid rgba(var(--rgb),.4);transition:.25s;position:relative}
+.hc:hover{transform:translateY(-4px);box-shadow:0 0 28px rgba(var(--rgb),.5)}
+.hc .im{aspect-ratio:3/4;position:relative;background:#0b0818}
+.hc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hc .im::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(5,3,12,.92))}
+.hc .nm{position:absolute;left:10px;right:10px;bottom:8px;z-index:2}
+.hc .nm b{display:block;font:700 1.02rem/1.1 var(--disp);letter-spacing:.05em;text-transform:uppercase}
+.hc .nm span{font-size:.72rem;color:var(--mut)}
+.modal{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(3,2,10,.82)}
+.modal.on{display:flex}
+.mbox{width:min(94vw,620px);max-height:88svh;overflow:auto;border-radius:20px;background:#0d0a20;border:1px solid var(--c);box-shadow:0 0 50px rgba(var(--rgb),.5);position:relative}
+.mbox .mi{height:min(46svh,360px);position:relative}
+.mbox .mi img{width:100%;height:100%;object-fit:cover;object-position:top}
+.mbox .mi::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,#0d0a20)}
+.mbox .mt{padding:6px 22px 24px}
+.mbox .x{position:absolute;right:10px;top:10px;z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid var(--line);font-size:1.2rem}
+/* games */
+.game{transition:border-color .7s,box-shadow .7s;margin-top:34px;padding:clamp(16px,3vw,30px);border-radius:22px;background:var(--glass);border:1px solid rgba(var(--rgb),.5);box-shadow:0 0 44px rgba(var(--rgb),.22)}
+.gtop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.lives{display:flex;gap:7px}
+.lives i{width:18px;height:18px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c);transition:.4s}
+.lives i.off{background:#2a2540;box-shadow:none;transform:scale(.7)}
+.sc{font:400 clamp(1.05rem,2.6vw,1.3rem)/1.5 var(--body);margin:6px 0 18px}
+.ch{display:grid;gap:10px}
+.ch button{text-align:left;padding:15px 18px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--line);font-weight:600;transition:.2s}
+.ch button:hover{border-color:var(--c);background:rgba(var(--rgb),.2);transform:translateX(4px)}
+.res{padding:14px 16px;border-radius:14px;background:rgba(var(--rgb),.14);border-left:3px solid var(--c);margin-bottom:14px}
+.res small{display:block;margin-top:6px;color:var(--mut)}
+.gsel{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.gsel .btn{flex:1;min-width:220px;text-align:center}
+.end{text-align:center;padding:10px 0}
+.end h3{margin:6px 0}
+.rcard{margin:16px auto;max-width:360px;padding:20px;border-radius:18px;border:1px solid var(--c);background:linear-gradient(160deg,rgba(var(--rgb),.35),rgba(10,6,28,.9));box-shadow:0 0 36px rgba(var(--rgb),.5);text-align:center}
+.rcard .big{font:700 2rem/1 var(--disp);text-transform:uppercase;letter-spacing:.04em}
+.rost{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media (min-width:700px){.rost{grid-template-columns:repeat(4,1fr)}}
+.rh{padding:0;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid var(--line);text-align:left;position:relative;transition:.2s}
+.rh .im{aspect-ratio:1;position:relative}
+.rh .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.rh .in2{padding:6px 9px 8px;font-size:.78rem;line-height:1.3}
+.rh .in2 b{display:block;font:700 .9rem var(--disp);letter-spacing:.04em;text-transform:uppercase}
+.rh.sel{border-color:var(--c);box-shadow:0 0 20px rgba(var(--rgb),.8);background:rgba(var(--rgb),.25)}
+.rh.dis{opacity:.35}
+.budget{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;font:500 .9rem var(--disp);letter-spacing:.1em;text-transform:uppercase}
+.meter{height:14px;border-radius:99px;background:#1c1735;overflow:hidden;margin:10px 0}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,rgba(255,255,255,.25),#fff);box-shadow:0 0 14px rgba(255,255,255,.7);transition:width 1s}
+/* eggs */
+.eggs{display:grid;gap:12px;margin-top:30px}
+@media (min-width:760px){.eggs{grid-template-columns:repeat(2,1fr)}}
+.egg{padding:16px 18px;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
+.egg h4{font:700 1.1rem var(--disp);letter-spacing:.05em;text-transform:uppercase;margin:6px 0}
+.egg p{margin:0;color:#e1ddfa;font-size:.95rem}
+.pill{font:500 .62rem var(--disp);letter-spacing:.2em;text-transform:uppercase;padding:3px 9px;border-radius:99px}
+.pill.f{background:rgba(45,255,157,.18);color:#2dff9d;border:1px solid #2dff9d}
+.pill.t{background:rgba(255,210,58,.15);color:#ffd23a;border:1px solid #ffd23a}
+.pill.c{background:rgba(163,91,255,.18);color:#c9a2ff;border:1px solid #a35bff}
+.src{margin-top:20px;font-size:.85rem;color:var(--mut)}
+.hunt{position:absolute;z-index:6;width:44px;height:44px;padding:6px;border-radius:50%;background:rgba(10,6,28,.35);border:1px solid rgba(255,255,255,.2);opacity:.6;animation:hp 3.4s ease-in-out infinite;transition:.3s}
+.hunt:hover{opacity:1;transform:scale(1.25)}
+.hunt.found{opacity:.15;animation:none;pointer-events:none}
+@keyframes hp{50%{box-shadow:0 0 22px 4px var(--hc);opacity:.95}}
+.hunt svg{width:100%;height:100%}
+.finale{text-align:center}
+.snapbox{margin:26px auto;max-width:520px;padding:22px;border-radius:20px;border:1px solid rgba(var(--rgb),.6);background:var(--glass);box-shadow:0 0 40px rgba(var(--rgb),.3)}
+.dust{animation:dust 1.6s ease-in forwards}
+@keyframes dust{0%{opacity:1;transform:none}60%{opacity:.6}100%{opacity:0;transform:translate3d(60px,-40px,0) rotate(6deg) scale(.9)}}
+.gone{opacity:0!important;visibility:hidden;pointer-events:none}
+footer{padding:40px 0 90px;color:var(--mut);font-size:.82rem;text-align:center}
+.off,.off *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+.t3d{display:block;font-family:var(--disp);font-weight:700;text-transform:uppercase;line-height:1;letter-spacing:.03em;color:#fff;font-size:clamp(2.3rem,8vw,5.6rem);text-wrap:balance;overflow-wrap:break-word;--rgb:150,150,255;paint-order:stroke fill;-webkit-text-stroke:2px rgba(var(--rgb),.95);text-shadow:0 0 7px rgba(var(--rgb),.7)}
+.t3d.s{font-size:clamp(1.7rem,5.2vw,3.2rem)}
+.chead{position:relative;padding-top:36px}
+.chead>*{position:relative;z-index:1}
+.chead>.num{position:absolute;z-index:0;right:0;top:-6px;font:700 clamp(5rem,17vw,11rem)/.8 var(--disp);color:transparent;-webkit-text-stroke:1.5px rgba(var(--rgb),.4);text-shadow:0 0 40px rgba(var(--rgb),.35)}
+.herobg{position:absolute;inset:0;z-index:0;overflow:hidden}
+.herobg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;animation:kb 30s ease-in-out infinite alternate}
+.herobg::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(0deg,rgba(5,3,12,.7),transparent)}
+.hero{min-height:100svh;flex-direction:column;justify-content:space-between;align-items:stretch;text-align:center;padding:100px 0 44px}
+.hero>.wrap{width:100%}
+.hero .t3d{font-size:clamp(3rem,min(10vw,15svh),8rem);--rgb:80,255,150}
+.hero .sub{margin:16px auto 0;max-width:36rem;font-size:clamp(.95rem,2vw,1.1rem);color:#eee;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.hero .count{justify-content:center;margin:0;gap:8px}.hero .count div{min-width:56px;padding:6px 6px}.hero .count b{font-size:clamp(1.1rem,3.6vw,1.5rem)}.hero .count span{font-size:.55rem}
+.hero .cta{justify-content:center;margin-top:22px}
+@media (max-width:760px){.herobg{bottom:auto;height:66svh;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}.herobg::after{display:none}.herobg img{object-position:60% 50%}.hero{padding-top:112px}}
+.stn{width:34px;height:34px;padding:0;border:0;background:none;position:relative}
+.stn .sil,.stn .real{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.stn .sil{filter:brightness(0) drop-shadow(0 0 1px rgba(255,255,255,.95));opacity:.7}
+.stn .real{opacity:0;transform:scale(.15);transition:opacity .5s,transform .8s cubic-bezier(.3,1.7,.5,1);filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 14px var(--c))}
+.stn.lit .real{opacity:1;transform:none}
+.stn::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--c);opacity:0;pointer-events:none}
+.stn.pop::after{animation:ring .9s ease-out}
+@keyframes ring{0%{opacity:1;transform:scale(.5)}100%{opacity:0;transform:scale(2.4)}}
+.gaunt{gap:6px}
+@media (max-width:760px){.stn{width:30px;height:30px}}
+.lives img{width:24px;height:24px;object-fit:contain;transition:.5s;filter:drop-shadow(0 0 6px var(--c))}
+.lives img.off{opacity:.2;filter:grayscale(1);transform:scale(.8)}
+#flash{position:fixed;inset:0;z-index:74;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,#fff 0,var(--fc,#fff) 16%,rgba(0,0,0,0) 58%)}
+#flash.go{animation:flsh .9s ease-out}
+@keyframes flsh{0%{opacity:0}8%{opacity:.95}100%{opacity:0}}
+.fly{position:fixed;z-index:75;width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 0 24px 10px var(--c),0 0 80px 26px var(--c);pointer-events:none}
+.why{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.why a{font:500 .78rem var(--disp);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;padding:7px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.06)}
+.why a:hover{background:rgba(255,255,255,.16)}
+.intro{padding:6px 0 4px}
+[hidden]{display:none!important}
+.pass{padding:22px;border-radius:16px;border:1px solid var(--c);background:linear-gradient(160deg,rgba(45,255,157,.18),rgba(10,6,28,.95));box-shadow:0 0 36px rgba(45,255,157,.35);text-align:center}
+.pass .ph1{font:500 .62rem var(--disp);letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.pass .ph2{font:700 2.1rem/1.1 var(--disp);text-transform:uppercase;letter-spacing:.06em;margin:6px 0 2px;text-shadow:0 0 8px rgba(45,255,157,.7)}
+.pass .ph3{font:500 .9rem var(--disp);letter-spacing:.2em;color:var(--c);margin-bottom:12px}
+.pass .pn{font:700 1.5rem var(--disp);text-transform:uppercase;letter-spacing:.05em;padding:10px;border-top:1px dashed rgba(255,255,255,.3);border-bottom:1px dashed rgba(255,255,255,.3);margin-bottom:10px;overflow-wrap:anywhere}
+.pass .pr{display:flex;justify-content:space-between;gap:10px;padding:5px 0;font-size:.9rem}.pass .pr span{color:var(--mut)}
+.pin{width:100%;margin-top:16px;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font:inherit}
+.lock{margin:14px auto 0;max-width:34rem;color:var(--mut);font-size:.9rem}
+.tvarow{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-top:18px}
+.btn.mini{padding:10px 18px;font-size:.78rem;display:inline-flex;flex-direction:column;align-items:center;gap:2px;line-height:1.2}
+.btn.mini small{font:400 .7rem var(--body);letter-spacing:0;text-transform:none;color:var(--mut)}
+.pic::before{content:"";position:absolute;inset:0;background:var(--bg) center/cover;opacity:.3}
+.step .pic img,.stat .body .pic img{object-fit:contain;object-position:50% 50%}
+.step .pic img.wide,.stat .body .pic img.wide{object-fit:cover;object-position:50% 22%}
+.step .pic{min-height:0;height:clamp(260px,78vw,440px)}
+.stat .body .pic{height:clamp(260px,78vw,460px)}
+@media (min-width:860px){.step .pic{height:auto;min-height:340px}.stat .body .pic{height:420px}}
+.hc .im img{object-position:50% 18%}
+
+@media (max-width:859px){
+.step .pic,.stat .body .pic{height:auto;min-height:0;display:block}
+.step .pic img,.stat .body .pic img,.step .pic img.wide,.stat .body .pic img.wide{position:relative;inset:auto;width:100%;height:auto;max-height:84svh;object-fit:contain;object-position:50% 50%}
+}
+
+.mvk{font-family:var(--disp);font-weight:600;text-transform:uppercase;letter-spacing:.55em;padding-left:.55em;font-size:clamp(.8rem,2.6vw,1.05rem);color:#dfe6ee;text-shadow:0 0 10px rgba(60,255,140,.55),0 2px 8px #000}
+.mvh{margin:6px 0 0;line-height:.92;display:flex;flex-direction:column;align-items:center;font-weight:700}
+.mv{display:block;font-family:var(--disp);font-weight:700;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(3.2rem,min(15vw,17svh),9.5rem);transform:skewX(-9deg);padding:0 .06em}
+.mv.a{background:linear-gradient(180deg,#fff 0%,#dfe6ee 30%,#8c97a4 49%,#2b323a 52%,#c3ccd6 62%,#f4f7fa 80%,#7e8995 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px #0b100e;paint-order:stroke fill;filter:drop-shadow(0 3px 0 rgba(0,0,0,.85)) drop-shadow(0 0 18px rgba(60,255,140,.35))}
+.mv.b{margin-top:.02em;font-size:clamp(2.6rem,min(12vw,14svh),7.6rem);letter-spacing:.14em;padding-left:.14em;background:linear-gradient(180deg,#d8ffe6 0%,#5dff9f 35%,#18c864 55%,#0a6b3a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1.5px #03170c;paint-order:stroke fill;filter:drop-shadow(0 3px 0 rgba(0,0,0,.85)) drop-shadow(0 0 16px rgba(50,255,130,.75))}
+.mvd{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px;font-family:var(--disp);font-weight:600;letter-spacing:.4em;font-size:clamp(.85rem,2.8vw,1.15rem);color:#e9eef3;text-shadow:0 2px 8px #000}
+.mvd i{display:block;height:1px;width:clamp(30px,10vw,90px);background:linear-gradient(90deg,transparent,#7dffb0)}.mvd i:last-child{transform:scaleX(-1)}
+.hero .count b{background:linear-gradient(180deg,#fff,#aeb8c4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mv.a{padding-top:.2em;margin-top:-.2em}
+@media (max-width:760px){.herobg{top:64px;height:64svh}.herobg img{object-position:50% 0}}
+.hero{justify-content:flex-end}
+@media (max-width:760px){.herobg{height:56svh}}
+.herobg{top:72px}.herobg img{object-position:50% 0}
+</style>
+<div id="world" aria-hidden="true">
+  <div class="scene" data-w="space"><canvas id="stars"></canvas><i class="neb n1"></i><i class="neb n2"></i><i class="neb n3"></i></div>
+  <div class="scene" data-w="c1"><img class="f kb" src="bg-c1.jpg" alt=""></div>
+  <div class="scene" data-w="c2"><img class="f kb" src="bg-c2.jpg" alt=""></div>
+  <div class="scene" data-w="c3"><img class="f kb" src="bg-c3.jpg" alt=""></div>
+  <div class="scene" data-w="c4"><img class="f kb" src="bg-c4.jpg" alt=""></div>
+  <div class="scene" data-w="map"><img class="f kb" src="bg-map.jpg" alt=""></div>
+  <div class="scene" data-w="heroes"><img class="f kb" src="bg-heroes.jpg" alt=""></div>
+  <div class="scene" data-w="squad"><img class="f kb" src="bg-squad.jpg" alt=""></div>
+  <div class="scene" data-w="eggs"><img class="f kb" src="bg-eggs.jpg" alt=""></div>
+  <div class="scene" data-w="c5"><img class="f kb" src="bg-c5.jpg" alt=""><div id="embers"></div></div>
+  <div class="scene" data-w="c6"><img class="f kb" src="bg-c6.jpg" alt=""><div id="glints"></div></div>
+</div>
+<div id="veil"></div>
+<div id="flash"></div>
+
+<header id="hud">
+  <div class="hrow">
+    <a class="logo" href="#top">Судный день</a>
+    <div class="gaunt" id="gaunt" aria-label="Камни бесконечности"></div>
+    <span class="eggc" id="eggc">Находки 0/8</span>
+  </div>
+  <div class="hrow"><nav class="links" id="links">
+    <a href="#test">Выжить</a><a href="#c1">История</a><a href="#c6">Доктор Дум</a><a href="#map">Нити</a><a href="#heroes">Досье</a><a href="#games">Отряд</a><a href="#eggs">Детали</a><a href="#final">Щелчок</a>
+  </nav></div>
+</header>
+
+<main id="main">
+<section class="sec hero" id="top" data-world="space">
+  <div class="herobg"><img src="hero-doom-d.jpg" alt=""></div>
+  <div class="wrap">
+    <div class="mvk rv">Мстители</div>
+    <h1 class="mvh rv" aria-label="Судный день"><span class="mv a">Судный</span><span class="mv b">день</span></h1><div class="mvd rv"><i></i><span>18 · 12 · 26</span><i></i></div>
+    <p class="sub rv">Вселенная, в которой всё было связано, трещит по швам. Мы собрали её историю так, чтобы разобрался даже тот, кто давно ничего не пересматривал.</p>
+  </div>
+  <div class="wrap" style="margin-top:22px"><div class="count rv" id="count"><div><b id="cd">–</b><span>дней</span></div><div><b id="ch">–</b><span>часов</span></div><div><b id="cm">–</b><span>минут</span></div><div><b id="cs">–</b><span>секунд</span></div></div></div>
+</section>
+
+<section class="sec" id="test" data-world="space" style="--c:#cfd8ff;--rgb:150,170,255">
+  <div class="wrap">
+    <div class="kick rv">Прежде чем читать</div>
+    <h2 class="t3d rv" data-t="Выживешь ли ты?" style="margin-top:10px;--rgb:150,170,255">Выживешь ли ты?</h2>
+    <p class="lead rv" style="margin-top:14px">Один день, шесть жизней, каждое решение стоит дорого. Сначала пройди это. Потом листай ниже: там мы объясним, что стояло за каждым твоим выбором и почему всё закончилось именно так.</p>
+    <div class="game" id="gboxA"></div>
+  </div>
+</section>
+
+<div id="chapters"></div>
+<section class="sec" id="map" data-world="map"><div class="wrap" id="mapw"></div></section>
+<section class="sec" id="heroes" data-world="heroes"><div class="wrap" id="heroesw"></div></section>
+
+<section class="sec" id="games" data-world="squad" style="--c:#ff7a8e;--rgb:255,70,100">
+  <div class="wrap">
+    <div class="kick rv">Против Дума</div>
+    <h2 class="t3d rv" data-t="Твой отряд" style="margin-top:10px;--rgb:255,70,100">Твой отряд</h2>
+    <p class="lead rv" style="margin-top:14px">У Дума нет слабых мест. Зато у тебя есть шестнадцать очков и пять мест в строю. Выбери тех, кто выйдет к нему первым, и узнай, сколько у вас шансов.</p>
+    <div class="game" id="gboxB"></div>
+  </div>
+</section>
+
+<section class="sec" id="eggs" data-world="eggs" style="--c:#8fd0ff;--rgb:58,168,255">
+  <div class="wrap">
+    <div class="kick rv">Что ты мог пропустить</div>
+    <h2 class="t3d rv" data-t="Детали в кадре" style="margin-top:10px;--rgb:58,168,255">Детали в кадре</h2>
+    <p class="lead rv" style="margin-top:14px">Зелёная метка: это видно в трейлере. Жёлтая: догадка зрителей. А на самой странице спрятаны восемь предметов, они чуть светятся. Попробуй найти их все.</p>
+    <div class="eggs" id="eggList"></div>
+    <div id="passbox" class="rv" hidden style="margin-top:22px;text-align:center"><button class="btn" id="openPass">Мой допуск УВИ</button></div>
+    <p class="src rv">Источники: <a href="https://gizmodo.com/everything-we-noticed-in-the-final-trailer-for-avengers-doomsday-2000843986" target="_blank" rel="noopener">Gizmodo</a>, <a href="https://www.yahoo.com/entertainment/movies/trailers/articles/avengers-doomsday-final-trailer-breakdown-150424288.html" target="_blank" rel="noopener">Yahoo Entertainment</a>, <a href="https://www.thewrap.com/creative-content/movies/avengers-doomsday-plot-explained/" target="_blank" rel="noopener">TheWrap</a>.</p>
+  </div>
+</section>
+
+<section class="sec finale" id="final" data-world="space" style="--c:#cfd8ff;--rgb:170,150,255">
+  <div class="wrap">
+    <div class="kick rv" style="justify-content:center">Последний шаг</div>
+    <h2 class="t3d rv" data-t="Перчатка" style="margin-top:10px;--rgb:255,160,60">Перчатка</h2>
+    <div class="snapbox rv"><p id="snapTxt" style="margin-top:0">Собери все шесть камней, пока читаешь. Когда они загорятся, перчатка твоя.</p><button class="btn" id="snap" disabled>Щёлк</button><div id="after" hidden><p id="vanTxt" style="margin:0 0 10px;color:var(--mut)"></p><p style="margin:0 0 14px;font-size:1.1rem">Тишина. Вернись наверх и посмотри, что случилось.</p><button class="btn" id="up">Наверх</button> <button class="btn ghost" id="undust">Вернуть всё</button></div></div>
+    <p id="tvaLock" class="lock" style="text-align:center">Допуск УВИ получает тот, кто найдёт на странице все 8 предметов. Он даёт право вернуться в прошлое.</p>
+    <div id="tvaRow" class="tvarow" hidden><button class="btn" id="openPass2">Допуск УВИ</button><button class="btn ghost mini" id="backPast">Вернуться в прошлое<small>и пройти день заново</small></button></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Неофициальный фанатский сайт. Все изображения принадлежат их правообладателям. Детали взяты из открытых источников и могут измениться после выхода фильма.</div></footer>
+
+<div style="text-align:center"><button class="rst" id="rst">↺ Пройти сайт заново</button></div>
+<div id="toast"></div>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<script>
+var SCA={
+s0:{t:"Обычный вторник. Ты идёшь по Нью-Йорку с кофе в руке, и вдруг небо раскалывается. В щели над крышами висят две чужие планеты, и они медленно приближаются.",ch:[
+ {t:"Спуститься в метро",nx:"s1",res:"Внизу тише, но лампы мигают, будто что-то давит на город сверху.",fact:"Две планеты в небе — то самое «вторжение»: два мира подходят друг к другу так близко, что один из них должен исчезнуть."},
+ {t:"Достать телефон и снять",d:-1,nx:"s1",res:"Видео набрало миллион просмотров. А вспышка из разлома обожгла тебе плечо. Минус камень.",fact:"Трещины в небе — признак того, что границы между мирами истончились."},
+ {t:"Бежать к дому с круглым окном",nx:"s2",res:"Дверь приоткрыта. Кто-то оставил её для тебя.",fact:"Дом с круглым окном — Санктум Санкторум, штаб Доктора Стрэнджа."}]},
+s2:{t:"Внутри светятся золотые круги, а на столе лежит амулет с зелёным камнем. Хозяина нет.",ch:[
+ {t:"Надеть амулет",a:"Глаз Агамотто",d:-1,nx:"s3",res:"Металл жжёт кожу, но на секунду всё вокруг замедляется. Ты видишь, как рушится улица. До того, как она рухнет.",fact:"В амулете спрятан Камень Времени. Именно он открыл ветки времени."},
+ {t:"Не трогать, уйти",nx:"s3",res:"Ты тихо закрываешь дверь и выходишь на улицу.",fact:"Некоторые вещи лучше не трогать. Особенно если ты не знаешь, чья это магия."}]},
+s1:{t:"В вагоне стоит женщина в красном. Вокруг неё клубится алый дым, пассажиры жмутся к стенам, а свет мигает в такт её дыханию.",ch:[
+ {t:"Подойти и спросить, что с ней",a:"Ванда",d:-1,nx:"s3",res:"Дым обжигает, но женщина кивает: «Меня зовут Ванда». Теперь она рядом.",fact:"Это Ванда Максимофф. Она меняет реальность, и в «Докторе Стрэндже 2» её магия порвала границы миров."},
+ {t:"Отойти в другой конец вагона",nx:"s3",res:"Ты выходишь на следующей станции, не оглядываясь. Позже ты узнаешь, что это была Ванда.",fact:"Эту женщину зовут Ванда Максимофф. Красный дым — её фирменный знак, и она умеет менять реальность."}]},
+s3:{t:"На улице садится корабль. Из него выходят четверо в синих костюмах. Мужчина с седыми висками говорит: «Нам нужна помощь. Эта Земля не наша».",ch:[
+ {t:"Предложить им свою помощь",a:"Фантастическая четвёрка",nx:"s4",res:"Они дают тебе карту города и щит.",fact:"Фантастическая четвёрка прилетела из другого мира. В трейлере они стоят перед Стивом Роджерсом."},
+ {t:"Спрятаться в кафе",d:-1,nx:"s4",res:"Через минуту стекло взрывается. Ты едва успеваешь пригнуться.",fact:"Рид Ричардс растягивается, как резина, и считается самым умным человеком в своём мире."}]},
+s4:{t:"Рядом открывается светящийся портал. Выходят люди в строгих костюмах. «Ты вариант, — говорит один. — Пойдём с нами».",ch:[
+ {t:"Пойти с ними",a:"УВИ",nx:"s5",res:"Тебя ведут по коридору с часами на стенах. Проверка занимает минуту. Ты проходишь.",fact:"УВИ следит за порядком времени. Они появляются в сериале «Локи»."},
+ {t:"Бежать",d:-1,nx:"s5",res:"Ты бежишь, но портал выбрасывает тебя к стене. Минус камень.",fact:"Вариантом называют версию человека из другой ветки времени."},
+ {t:"Показать допуск УВИ",req:1,tva:1,nx:"END",res:"Агент смотрит на пропуск, молча сворачивает портал и кивает: «Мисс Минутс вас ждала».",fact:"Мисс Минутс — талисман УВИ, говорящие мультяшные часы. Допуск получает только тот, кто заметил все детали."}]},
+s5:{t:"Башня Мстителей. Тор стоит у окна, в руке у него топор Громсекира. «Он идёт сюда, — говорит Тор. — И нам нужен каждый».",ch:[
+ {t:"Встать рядом с Тором",a:"Тор",nx:"s6",res:"Тор хлопает тебя по плечу так, что гудит в ушах.",fact:"Мьёльнир — молот Тора, поднять его может только достойный. А топор в его руке зовётся Громсекира: в трейлере Дум останавливает её одним пальцем."},
+ {t:"Остаться в подвале",d:-1,nx:"s6",res:"В подвале холодно, и вскоре гаснет свет.",fact:"Башня Мстителей — главная база команды в Нью-Йорке."}]},
+s6:{t:"Ты в чужом замке. На троне сидит человек в металлической маске: «Вы жили украденными жизнями. Встань рядом со мной, и я оставлю тебе твою».",ch:[
+ {t:"Согласиться",doom:1,nx:"END",res:"Дум кивает. Маска не меняется.",fact:"В комиксах Дум правит Латверией и зовёт себя Доктором: он гений и в науке, и в магии."},
+ {t:"Отказаться",nx:"s7",res:"Он медленно встаёт. Свет в зале становится зелёным.",fact:"Зелёные искры — цвет магии Дума."}]},
+s7:{t:"Последняя битва. Дум поднимает руку, и пол под ногами идёт трещинами.",ch:[
+ {t:"Прикрыть остальных",d:-1,nx:"END",res:"Ты закрываешь команду собой.",fact:"Прикрыть другого — самое честное, что можно сделать в таком бою."},
+ {t:"Броситься на него первым",d:function(s){return s.al.length>=3?0:-3},nx:"END",res:"Ты бросаешься вперёд.",fact:"В одиночку с ним не справится никто. С командой есть шанс."}]}
+};
+var SCH={s0:"c3",s1:"c3",s2:"c3",s3:"c4",s4:"c2",s5:"c5",s6:"c6",s7:"c6"};
+function endA(s){
+ if(s.l>0&&s.tva)return{k:"tva",n:"Агент УВИ",txt:"УВИ не стёрла тебя, а оформила как редкую находку: человека, который заметил все детали. Пока остальные бегут от Дума, ты сидишь в архиве и читаешь, чем всё закончится."};
+ if(s.l<=0)return{k:"dust",n:"Пыль",txt:"Ты не пережил Судный день. Танос бы понял."};
+ if(s.doom)return{k:"doom",n:"Человек Дума",txt:"Ты согласился. Теперь твоя жизнь тоже украдена."};
+ if(s.al.length>=3&&s.l>=2)return{k:"hero",n:"Один из Мстителей",txt:"Ты вывел людей из Судного дня и остался в строю."};
+ return{k:"surv",n:"Выжил",txt:"Ты остался жив. Без громких подвигов, но живой."};
+}
+var ROST=[
+["thor","Тор",5,10,["Сила"]],["loki","Локи",3,7,["Магия"]],["steve","Стив Роджерс",3,7,["Лидер"]],["sam","Сэм Уилсон",2,3,["Скорость"]],["bucky","Баки",2,5,["Сила"]],["reed","Рид Ричардс",4,8,["Разум","Лидер"]],["johnny","Джонни Шторм",3,6,["Скорость"]],["profx","Профессор Икс",5,9,["Разум","Лидер"]],["magneto","Магнето",5,9,["Сила"]],["cyclops","Циклоп",3,6,["Лидер"]],["shuri","Шури",3,5,["Технологии","Разум"]],["namor","Нэмор",4,8,["Сила","Лидер"]],["shangchi","Шан-Чи",3,7,["Магия"]],["antman","Человек-муравей",2,3,["Технологии"]],["yelena","Елена Белова",2,3,["Скорость"]]];
+var SYN=[["profx","magneto"],["thor","loki"],["steve","bucky"],["steve","sam"],["reed","johnny"],["shuri","namor"]];
+var BUD=16,MAXT=5,DOOMS=40,SPR=4;
+function nm(id){return ROST.filter(function(r){return r[0]==id})[0][1]}
+function scoreB(ids){
+ var h=ROST.filter(function(r){return ids.indexOf(r[0])>-1}),S=0,why=[],pw=0;
+ h.forEach(function(r){pw+=r[3]});S+=pw;why.push("Сила отряда: "+pw);
+ var roles={};h.forEach(function(r){r[4].forEach(function(x){roles[x]=1})});var rc=Object.keys(roles).length;
+ if(rc>1){S+=rc-1;why.push("Разные роли ("+Object.keys(roles).join(", ")+"): +"+(rc-1))}
+ if(roles["Лидер"]){S+=3;why.push("Есть лидер: +3")}else if(h.length)why.push("Нет лидера (Стив, Профессор Икс, Рид, Циклоп или Нэмор): отряд действует вразнобой")
+ if(roles["Магия"]){S+=3;why.push("Есть маг: +3. Дум колдун, и против магии нужна магия")}else if(h.length)why.push("Нет мага (Локи или Шан-Чи): против колдуна будет трудно");
+ SYN.forEach(function(p){if(ids.indexOf(p[0])>-1&&ids.indexOf(p[1])>-1){S+=2;why.push("Слаженная пара "+nm(p[0])+" и "+nm(p[1])+": +2")}});
+ why.push("Всего очков: "+S+". Чтобы сравняться с Думом, нужно около "+DOOMS);
+ var ch=Math.round(100/(1+Math.exp(-(S-DOOMS)/SPR)));ch=Math.max(3,Math.min(97,ch));
+ return{S:S,ch:ch,why:why};
+}
+var TEAMS=[
+{n:"Мстители",img:"avengers.jpg",st:0,t:"Главная команда вселенной. Одних вы знаете давно, другие вернутся только в «Судном дне».",h:[
+["Тор","Крис Хемсворт","thor","Бог грома и бывший король Асгарда. В трейлере говорит перед собравшейся командой и бьёт жёлтыми молниями."],
+["Локи","Том Хиддлстон","loki","Бог обмана. Из врага стал союзником. В сериале «Локи» узнал о УВИ и ветвях времени."],
+["Баки Барнс","Себастьян Стэн","bucky","Лучший друг Стива и бывший Зимний солдат. В «Громовержцах» стал частью Новых Мстителей."],
+["Сэм Уилсон","Энтони Маки","sam","Бывший Сокол. Получил щит от Стива в «Финале» и стал официальным Капитаном Америка."],
+["Стив Роджерс","Крис Эванс","steve","Первый мститель. В «Финале» остался в прошлом жить с Пегги. Его возвращение — главный сюрприз трейлера."],
+["Пегги Картер","Хейли Этвелл","peggy","Основательница ЩИТа и любовь Стива. В «Судном дне» она подтверждена в составе."],
+["Человек-муравей","Пол Радд","antman","Скотт Лэнг умеет уменьшаться и увеличиваться. В трейлере показана его дочь Кэсси."]]},
+{n:"Люди Икс",img:"xmen2.jpg",st:1,t:"Мутанты из фильмов студии Fox. Почти те же актёры, которых вы помните по старым фильмам.",h:[
+["Профессор Икс","Патрик Стюарт","profx","Телепат и основатель школы для мутантов. Верит, что люди и мутанты могут жить вместе."],
+["Магнето","Иэн Маккеллен","magneto","Управляет металлом. Старый друг и главный оппонент Ксавьера: мутантам, по его мнению, нужно защищаться."],
+["Циклоп","Джеймс Марсден","cyclops","Лидер Людей Икс, стреляет лучами из глаз. В трейлере звучит его знаменитое «Ко мне, мои Люди Икс!»"],
+["Зверь","Келси Граммер","beast","Хэнк Маккой, учёный и дипломат с синей шерстью. Голос разума среди мутантов."],
+["Ночной Змей","Алан Камминг","nightcrawler","Телепортируется в облаке дыма. Верующий, добрый и очень быстрый."],
+["Мистик","Ребекка Ромейн","mystique","Может принять облик любого человека. Долго была на стороне Магнето."],
+["Гамбит","Ченнинг Татум","gambit","Заряжает карты энергией и взрывает их. В MCU появился в «Дэдпуле и Росомахе»."]]},
+{n:"Фантастическая четвёрка",img:"ff.jpg",st:2,t:"Семья из фильма «Первые шаги». В трейлере они приходят к Стиву Роджерсу.",h:[
+["Рид Ричардс","Педро Паскаль","reed","Гений, чьё тело тянется как резина. Глава команды и семьи."],
+["Сью Шторм","Ванесса Кирби","sue","Становится невидимой и создаёт силовые поля. В трейлере сдерживает огромную массу воды."],
+["Джонни Шторм","Джозеф Куинн","johnny","Человек-факел: загорается и летает. Младший в семье и самый шумный."],
+["Существо","Эбон Мосс-Бахрах","thing","Бен Гримм. Каменное тело и очень доброе сердце."]]},
+{n:"Новые Мстители и Ваканда",img:"thunderbolts.jpg",st:3,t:"Бывшие наёмники из «Громовержцев» и те, кто защищает Ваканду.",h:[
+["Красный Страж","Дэвид Харбор","redguardian","Алексей Шостаков, самый громкий советский суперсолдат. Приёмный отец Елены."],
+["Боб (Страж)","Льюис Пуллман","bob","Человек с огромной и неустойчивой силой. В «Громовержцах» стал и угрозой, и частью команды."],
+["М’Баку","Уинстон Дьюк","mbaku","Вождь племени Джабари в Ваканде. Из недруга стал верным союзником."],
+["Шури","Летиша Райт","shuri","Принцесса-учёный, ставшая новой Чёрной пантерой после смерти брата."]]},
+{n:"Остальные",img:"shangchi-film.jpg",st:4,t:"Те, кто не вошёл ни в одну команду, но всё равно окажется в кадре.",h:[
+["Елена Белова","Флоренс Пью","yelena","Преемница Чёрной вдовы. Язвительная, смелая и сразу чувствует ложь."],
+["Нэмор","Тенок Уэрта Мехия","namor","Правитель подводного королевства Талокан. После «Ваканды навеки» заключил перемирие с Шури."],
+["Кейт Бишоп","Хейли Стайнфелд","kate","Новый Соколиный глаз и мастер лука. Её появление в трейлере стало сюрпризом."],
+["Шан-Чи","Симу Лю","shangchi","Мастер боевых искусств, владеющий десятью кольцами."],
+["Агент США","Уайатт Рассел","usagent","Джон Уокер, бывший Капитан Америка. Теперь в команде «Громовержцев»."]]}
+];
+/* ---------- helpers ---------- */
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var KEY="doomsday-v6",ST={st:[],eg:[]};try{if(/[?&]reset/.test(location.search)){localStorage.removeItem(KEY)}}catch(e){}
+try{var raw=localStorage.getItem(KEY);if(raw)ST=JSON.parse(raw)||ST}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+var STN=[
+{n:"Камень Пространства",c:"#3aa8ff",r:"58,168,255",d:"Открывает порталы. Спрятан в кубе Тессеракт."},
+{n:"Камень Разума",c:"#ffd23a",r:"255,210,58",d:"Усиливает мысль. Был в скипетре Локи, потом во лбу Вижна."},
+{n:"Камень Реальности",c:"#ff3355",r:"255,51,85",d:"Меняет то, что есть. Раньше назывался Эфир."},
+{n:"Камень Силы",c:"#a35bff",r:"163,91,255",d:"Даёт огромную мощь. Хранился в сфере."},
+{n:"Камень Времени",c:"#2dff9d",r:"45,255,157",d:"Перематывает время. Лежит в Глазе Агамотто."},
+{n:"Камень Души",c:"#ff8a24",r:"255,138,36",d:"Требует цену: чтобы получить его, нужно пожертвовать тем, кого любишь."}];
+function setC(el,i){el.style.setProperty("--c",STN[i].c);el.style.setProperty("--rgb",STN[i].r)}
+/* toast */
+var tT;function toast(h,c,rgb){var t=$("#toast");t.innerHTML=h;t.style.setProperty("--c",c);t.style.setProperty("--rgb",rgb);t.classList.add("on");clearTimeout(tT);tT=setTimeout(function(){t.classList.remove("on")},3800)}
+/* gauntlet */
+var G=$("#gaunt"),PEND={};STN.forEach(function(s,i){var b=document.createElement("button");b.className="stn";b.setAttribute("aria-label",s.n);b.style.setProperty("--c",s.c);b.innerHTML='<img class="sil" src="stone-'+i+'.png" alt=""><img class="real" src="stone-'+i+'.png" alt="">';b.onclick=function(){var lit=ST.st.indexOf(i)>-1;toast("<b>"+s.n+(lit?"":" · закрыт")+"</b>"+s.d+(lit?"":" Дочитай главу, и он твой."),s.c,s.r)};G.appendChild(b)});
+var SB=$$(".stn");
+function paint(){var pb=$("#passbox");if(pb)pb.hidden=ST.eg.length<8;var tr=$("#tvaRow");if(tr){tr.hidden=ST.eg.length<8;$("#tvaLock").hidden=ST.eg.length>=8}SB.forEach(function(b,i){b.classList.toggle("lit",ST.st.indexOf(i)>-1&&!PEND[i])});$("#eggc").textContent="Находки "+ST.eg.length+"/8";checkSnap()}
+function flash(c){var p=$("#flash");p.style.setProperty("--fc",c);p.classList.remove("go");void p.offsetWidth;p.classList.add("go")}
+function cls(el,c,ms){el.classList.add(c);setTimeout(function(){el.classList.remove(c)},ms)}
+function fly(i,done){var s=STN[i];flash(s.c);var d=document.createElement("i");d.className="fly";d.style.setProperty("--c",s.c);var cx=innerWidth/2,cy=innerHeight/2;d.style.left=cx+"px";d.style.top=cy+"px";document.body.appendChild(d);
+ var r=SB[i].getBoundingClientRect(),dx=r.left+r.width/2-cx,dy=r.top+r.height/2-cy;
+ if(!d.animate){d.remove();done();return}
+ var a=d.animate([{transform:"translate(-50%,-50%) scale(0)",opacity:0},{transform:"translate(-50%,-50%) scale(1.8)",opacity:1,offset:.22},{transform:"translate(-50%,-50%) scale(1.8)",opacity:1,offset:.45},{transform:"translate("+dx+"px,"+dy+"px) translate(-50%,-50%) scale(.45)",opacity:1}],{duration:1700,easing:"ease-in-out"});
+ a.onfinish=function(){d.remove();done()}}
+function unlock(i,silent){if(ST.st.indexOf(i)>-1)return;ST.st.push(i);save();var s=STN[i];if(silent){paint();return}PEND[i]=1;paint();fly(i,function(){PEND[i]=0;paint();cls(SB[i],"pop",900);toast("<b>"+s.n+"</b>"+s.d,s.c,s.r)})}
+/* ---------- chapters ---------- */
+function PH(l){return '<div class="ph"><b>?</b>Здесь будет фото<small>'+esc(l)+'</small></div>'}
+var CH=[
+{id:"c1",st:3,w:"c1",nav:"c1",k:"Глава 1",t:"Щелчок",lead:"Всё началось с шести камней и одного движения руки.",
+ steps:[
+ {k:"Причина",h:"Шесть камней",img:"six.jpg",tx:"Они старше самой вселенной. Пространство, Разум, Реальность, Сила, Время, Душа. Каждый умеет что-то одно, но если собрать все шесть, можно переписать мир. Именно за ними гонялись все эти годы.",extra:"chips"},
+ {k:"Причина",h:"Танос",img:"thanos.jpg",tx:"Танос решил, что вселенная задыхается, и пришёл за камнями. Он собрал их в перчатку и щёлкнул пальцами. Половина живых просто исчезла: на улицах, посреди разговора, на руках у близких."},
+ {k:"Следствие",h:"Возвращение",img:"endgame.jpg",tx:"Пять лет спустя уцелевшие нашли способ всё вернуть: отправиться в прошлое за камнями. Получилось, но не бесплатно. Тони Старк погиб, остановив армию Таноса. Стив Роджерс отнёс камни обратно и остался там жить. А путешествия во времени оставили трещину, из которой потом вылезло всё остальное."}],
+ know:"камни — это ключи к самой реальности, а путешествие во времени в «Финале» сломало что-то важное. Дальше вся история растёт из этой трещины."},
+{id:"c2",st:4,w:"c2",nav:"c1",k:"Глава 2",t:"Время ломается",lead:"Мстители починили своё время. Но не для всех.",
+ steps:[
+ {k:"Причина",h:"Нью-Йорк, 2012",img:"avengers.jpg",tx:"В 2012-м Локи с помощью Тессеракта, куба с Камнем Пространства, привёл на Землю чужую армию. Нью-Йорк в огне, и Мстители впервые вместе."},
+ {k:"Следствие",h:"Локи исчезает",img:"loki-gone.jpg",tx:"Спустя годы Мстители вернулись в тот самый день за камнем. В суматохе Локи просто взял куб и ушёл. Он должен был остаться пленником, а стал человеком вне истории. В эту секунду время разделилось надвое."},
+ {k:"Следствие",h:"УВИ",img:"tva.jpg",tx:"За такие побеги отвечает УВИ, Управление временными изменениями. Серые кабинеты, бумажные папки, часы на каждой стене. Они поймали Локи и показали ему то, чего он боялся: как всё закончится для него."},
+ {k:"Следствие",h:"Время как дерево",img:"tree.jpg",tx:"В сериале «Локи» погиб тот, кто держал время в одной линии. Теперь оно растёт ветвями. Каждая ветка — отдельный мир со своими людьми, и эти миры уже не изолированы.",extra:"tree"}],
+ know:"УВИ следила, чтобы время шло ровно. Теперь следить некому: миров много, и они начинают задевать друг друга."},
+{id:"c3",st:2,w:"c3",nav:"c1",k:"Глава 3",t:"Миры трескаются",lead:"Если миров много, однажды они столкнутся.",
+ steps:[
+ {k:"Причина",h:"Заклинание Стрэнджа",img:"nwh.jpg",tx:"В «Нет пути домой» Доктор Стрэндж пытается заставить мир забыть Питера Паркера. Заклинание выходит из-под контроля, и в наш мир сыплются люди из других вселенных. Те, кому здесь не место."},
+ {k:"Следствие",h:"У каждого есть двойник",img:"double.jpg",tx:"В «Докторе Стрэндже 2» выясняется: миров не просто много, у каждого из нас там есть двойники. Америка Чавес, девушка, которая умеет проходить между мирами, поэтому её и ищут."},
+ {k:"Следствие",h:"Ванда",img:"wanda.jpg",tx:"Ванда Максимофф хотела вернуть своих сыновей из другого мира. Ради этого она была готова отобрать силу Америки и разрушить всё на пути. Она ломала границы миров голыми руками, а закончила тем, что обрушила на себя гору Вундагор."}],
+ know:"вторжение — это когда два мира подходят вплотную и один из них должен исчезнуть. В «Стрэндже 2» это объясняют, и вся угроза «Судного дня» построена именно на этом."},
+{id:"c4",st:0,w:"c4",nav:"c1",k:"Глава 4",t:"Чужие рядом",lead:"Другие миры больше не за стеной. Они уже здесь.",
+ steps:[
+ {k:"Причина",h:"Пустота",img:"void.jpg",tx:"В «Дэдпуле и Росомахе» УВИ забирает Дэдпула из его мира и бросает в Пустоту, туда, куда сбрасывают лишнее. Там оказались персонажи старых фильмов студии Fox: остатки миров, которые давно закрыли."},
+ {k:"Следствие",h:"Люди Икс",img:"xmen2.jpg",tx:"Люди Икс — те, кто родился с силой, которую остальные боятся. Профессор Ксавьер верит, что мутанты и люди смогут жить рядом. Магнето уверен, что мутантов нужно защищать силой. Они были друзьями, потом врагами. В «Судном дне» их возвращают на экран вместе.",extra:"xv"},
+ {k:"Следствие",h:"Фантастическая четвёрка",img:"ff.jpg",tx:"Это семья учёных из мира, который выглядит как 1960-е. Они полетели в космос, вернулись другими, и теперь они вместе всегда. В трейлере они стоят перед Стивом Роджерсом. Значит, дошли до нашей Земли."}],
+ know:"в одном мире теперь люди из старых фильмов Fox, Мстители и семья, пришедшая из другой Земли. Как именно они встретятся, пока неизвестно, и это тоже часть интриги."},
+{id:"c5",st:5,w:"c5",nav:"c1",k:"Глава 5",t:"Пустое место",lead:"Тех, кто мог бы остановить беду, давно нет на своих местах.",
+ steps:[
+ {k:"Причина",h:"Тони",img:"tony.jpg",tx:"Тони Старк погиб, остановив Таноса. Он был мозгом и сердцем команды, и без него Мстители перестали быть одной семьёй."},
+ {k:"Причина",h:"Щит",img:"sam-wings.jpg",tx:"Стив Роджерс остался в прошлом и отдал щит Сэму Уилсону. Сэм стал новым Капитаном Америка, хотя сам не был уверен, что имеет на это право."},
+ {k:"Следствие",h:"Громовержцы",img:"thunderbolts.jpg",tx:"В «Громовержцах» собралась странная команда: бывшие наёмники, бывшие враги, те, кого когда-то использовали. В финале они получают новое имя: Новые Мстители."},
+ {k:"Следствие",h:"Ваканда",img:"wakanda.jpg",tx:"Ваканда потеряла короля и защитника. Шури, его сестра, согласилась надеть костюм Чёрной пантеры. Страна выжила, но стала другой."}],
+ know:"старая команда распалась. Есть новая, неопытная, и в ней те, кому раньше не доверяли. Именно в этот момент приходит Дум."},
+{id:"c6",st:1,w:"c6",nav:"c6",k:"Глава 6",t:"Он приходит",lead:"Человек в маске, которого никто не звал.",doom:1}
+];
+var chHTML="";
+CH.forEach(function(c,ci){
+ var s=STN[c.st];
+ chHTML+='<section class="sec" id="'+c.id+'" data-world="'+c.w+'" data-nav="'+c.nav+'" style="--c:'+s.c+';--rgb:'+s.r+'"><div class="wrap"><div class="chead"><div class="num">'+(ci+1)+'</div><div class="kick rv">'+c.k+' · '+s.n+'</div><h2 class="t3d rv" data-t="'+esc(c.t)+'" style="--rgb:'+s.r+';margin-top:10px">'+esc(c.t)+'</h2><p class="lead rv" style="margin:14px 0 0">'+esc(c.lead)+'</p></div>';
+ if(c.doom){chHTML+=DOOM()}else{
+  chHTML+='<div class="steps">';
+  c.steps.forEach(function(p){
+   chHTML+='<article class="step rv"><div class="pic"'+(p.img?' style="--bg:url('+p.img+')"':'')+'>'+(p.img?'<img src="'+p.img+'" alt="" loading="eager">':PH(p.ph||p.h))+'</div><div class="tx"><span class="tag">'+p.k+'</span><h4>'+esc(p.h)+'</h4><p>'+p.tx+'</p>'+(p.extra?EXTRA(p.extra):"")+'</div></article>';
+  });
+  chHTML+='</div><div class="know rv"><b>Не смотрел? Достаточно знать</b>'+c.know+'</div>';
+ }
+ chHTML+='</div></section>';
+});
+function EXTRA(x){
+ if(x=="chips")return '<div class="chips">'+STN.map(function(s){return '<span class="chip" style="--cc:'+s.c+'">'+s.n.replace("Камень ","")+'</span>'}).join("")+'</div>';
+ if(x=="tree")return '<svg class="tree" viewBox="0 0 300 150" fill="none" stroke="#2dff9d" stroke-width="3" stroke-linecap="round"><path d="M150 150V90M150 90C150 60 80 70 60 20M150 90C150 60 220 70 240 20M150 90V10M110 55C110 40 120 30 125 10M190 55C190 40 180 30 175 10"/><circle cx="60" cy="20" r="5" fill="#2dff9d"/><circle cx="240" cy="20" r="5" fill="#2dff9d"/><circle cx="150" cy="10" r="5" fill="#2dff9d"/><circle cx="125" cy="10" r="4" fill="#2dff9d"/><circle cx="175" cy="10" r="4" fill="#2dff9d"/></svg>';
+ if(x=="xv")return '<div class="xv"><div><b>Ксавьер</b>Жить рядом с людьми</div><div><b>Магнето</b>Защищаться силой</div></div>';
+ return "";
+}
+function DOOM(){
+ var cards=[
+ ["Кто он","Виктор фон Дум. Учёный, равного которому нет, и маг, одинаково сильный в науке и в колдовстве. Он правит Латверией, маленькой страной, где всё решает его слово. Лицо скрыто за стальной маской."],
+ ["Откуда он","В комиксах Виктор и Рид Ричардс из «Фантастической четвёрки» когда-то учились вместе. Дум решил, что умнее Рида, и поставил опыт, который сорвался. Взрыв оставил шрам, и Дум спрятал лицо за маской. С тех пор Рид — его главный враг."],
+ ["Как он оказался в фильме","В 2024 году студия объявила: Дума сыграет Роберт Дауни-мл., тот самый Тони Старк. Мельком Дума показали в конце «Фантастической четвёрки». Зрители уже тогда поняли, куда всё идёт."],
+ ["Что он сказал в трейлере","«Вы жили украденными жизнями». Он смотрит на тех, кто вернулся после «Финала», и говорит им, что они здесь не по праву."]];
+ var h='<div class="cards">';
+ cards.forEach(function(c,i){h+='<div class="card rv"><div class="no">0'+(i+1)+' · '+c[0]+'</div><p>'+c[1]+'</p></div>'});
+ h+='<div class="card wide rv"><div class="no">05 · Почему Дауни</div><p>Студия это не объясняла. Есть версия, что Дум — новая версия самого Тони Старка. Есть версия, что нет. Узнаем после премьеры.</p></div></div>';
+ h+='<div class="fan rv"><b>Наша версия, не официальная</b><p style="margin:8px 0 0">Камни умеют переписывать реальность. Стрэндж стоит на границе миров. А Дум — учёный и колдун, и ему нужно именно то, что ломает миры. Каждая глава выше ведёт к нему.</p></div>';
+ h+='<div class="know rv"><b>Не смотрел? Достаточно знать</b>Дум умнее и страшнее всех, с кем Мстители сталкивались раньше. Он приходит в мир, где почти никого не осталось.</div>';
+ return h;
+}
+$("#chapters").innerHTML=chHTML;
+function fitPics(){$$(".pic img").forEach(function(i){function f(){i.classList.toggle("wide",i.naturalWidth/i.naturalHeight>1.45)}if(i.complete)f();else i.addEventListener("load",f)})}
+/* ---------- map ---------- */
+var MAP=[
+["2012","«Мстители»: Нью-Йорк","m-ny.jpg","Локи с Тессерактом приводит на Землю чужую армию. Мстители собираются в первый раз.",3],
+["2018","«Война бесконечности»: щелчок","m-iw.jpg","Танос собирает камни и стирает половину жизни.",0],
+["2019","«Финал»: цена возвращения","m-endgame.jpg","Всех возвращают, Тони погибает, Стив остаётся в прошлом. А Локи из 2012-го уходит с Тессерактом.",1],
+["2021","«Локи»: УВИ и ветки","m-tva.jpg","УВИ ловит Локи и показывает, как устроено время. Потом тот, кто держал время, погибает, и ветки растут.",4],
+["2021","«Нет пути домой»: чужие в нашем мире","nwh.jpg","Заклинание Стрэнджа рушится, и люди из других вселенных оказываются здесь.",2],
+["2022","«Доктор Стрэндж 2»: Ванда","m-ds2.jpg","Ванда хочет вернуть сыновей и пробивает границы миров.",5],
+["2024","«Дэдпул и Росомаха»: Пустота","deadpool.jpg","УВИ и Пустота. Персонажи старых фильмов Fox оказываются рядом с Мстителями.",0],
+["2025","«Громовержцы»: Новые Мстители","thunderbolts.jpg","Бывшие наёмники становятся командой. Старых Мстителей почти не осталось.",3],
+["2025","«Фантастическая четвёрка»: гости","m-ff.jpg","Семья учёных из другого мира. В конце фильма мельком показан Дум.",1],
+["18.12.2026","«Судный день»: Дум","m-doom.jpg","Все нити сходятся. Что будет дальше, покажет фильм.",2]];
+var mh='<div class="kick rv" style="--c:#2dff9d">Хронология простыми словами</div><h2 class="t3d rv" data-t="Нити" style="--rgb:45,255,157;margin-top:10px">Нити</h2><p class="lead rv" style="margin-top:14px">Как мы дошли до Дума. Нажимай на станции, чтобы развернуть.</p><div class="metro">';
+MAP.forEach(function(m,i){var s=STN[m[4]];mh+='<div class="stat rv" style="--c:'+s.c+';--rgb:'+s.r+'"><button><span class="yr">'+m[0]+'</span><span class="tt">'+m[1]+'</span><span class="ar">›</span></button><div class="body"><div class="pic" style="--bg:url('+m[2]+')"><img src="'+m[2]+'" alt=""></div><p>'+m[3]+'</p></div></div>'});
+mh+='</div>';$("#mapw").innerHTML=mh;
+$$(".stat>button").forEach(function(b){b.onclick=function(){b.parentNode.classList.toggle("open")}});fitPics();
+/* ---------- heroes ---------- */
+var hh='<div class="kick rv" style="--c:#c9a2ff">27 лиц в кадре</div><h2 class="t3d rv" data-t="Досье" style="--rgb:163,91,255;margin-top:10px">Досье</h2><p class="lead rv" style="margin-top:14px">Кто есть кто в «Судном дне». Нажми на карточку, и мы расскажем, откуда этот человек и чем он важен.</p><div class="tabs rv" id="tabs">';
+TEAMS.forEach(function(t,i){hh+='<button class="tab'+(i?"":" on")+'" data-i="'+i+'" style="--c:'+STN[t.st].c+';--rgb:'+STN[t.st].r+'">'+esc(t.n)+'</button>'});
+hh+='</div><p id="tmsg" style="color:var(--mut)"></p><div class="hgrid" id="hgrid"></div>';
+$("#heroesw").innerHTML=hh;
+var VAN={},REAL=["bucky","sam","shuri","yelena"],curT=0;
+function showTeam(i){curT=i;var t=TEAMS[i],s=STN[t.st];$("#heroes").style.setProperty("--c",s.c);$("#heroes").style.setProperty("--rgb",s.r);$$(".tab").forEach(function(b){b.classList.toggle("on",+b.dataset.i===i)});$("#tmsg").textContent=t.t;
+ $("#hgrid").innerHTML=t.h.map(function(h,hi){return '<button class="hc'+(VAN[h[2]]?' gone':'')+'" data-s="'+h[2]+'" data-h="'+hi+'" style="--c:'+s.c+';--rgb:'+s.r+'"><div class="im"><img src="'+h[2]+'.jpg" alt=""></div><div class="nm"><b>'+esc(h[0])+'</b><span>'+esc(h[1])+'</span></div></button>'}).join("");
+ $$(".hc").forEach(function(b){b.onclick=function(){var h=t.h[+b.dataset.h];openModal('<div class="mi"><img src="'+h[2]+'.jpg" alt=""></div><div class="mt"><span class="tag">'+esc(t.n)+'</span><h3 class="t3d s" data-t="'+esc(h[0])+'" style="--rgb:'+s.r+'">'+esc(h[0])+'</h3><p style="margin:12px 0 6px;color:var(--mut)">Играет: '+esc(h[1])+'</p><p>'+esc(h[3])+'</p></div>',s)}})}
+$$(".tab").forEach(function(b){b.onclick=function(){showTeam(+b.dataset.i)}});showTeam(0);
+function openModal(html,s){var m=$("#modal"),b=$("#mbox");b.innerHTML='<button class="x" aria-label="Закрыть">×</button>'+html;m.style.setProperty("--c",s.c);m.style.setProperty("--rgb",s.r);m.classList.add("on");$(".x",b).onclick=closeM}
+function closeM(){$("#modal").classList.remove("on")}
+$("#modal").onclick=function(e){if(e.target.id==="modal")closeM()};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeM()});
+/* ---------- games ---------- */
+var gbA=$("#gboxA"),gbB=$("#gboxB"),A,B;
+function setBox(g,rgb,c){g.style.setProperty("--c",c);g.style.setProperty("--rgb",rgb)}
+function liv(){var h='<div class="lives" aria-label="Жизни">';for(var i=0;i<6;i++)h+='<img class="'+(i<A.l?"":"off")+'" style="--c:'+STN[i].c+'" src="stone-'+i+'.png" alt="">';return h+'</div>'}
+function introA(){setBox(gbA,"150,170,255","#cfd8ff");gbA.innerHTML='<div class="intro"><div class="kick" style="--c:#cfd8ff">Шесть жизней</div><p class="sc">Каждая жизнь — один камень. Каждое решение может стоить тебе камня. Как только все погаснут, ты станешь пылью. А для тех, кто найдёт на странице все восемь спрятанных предметов, есть скрытая концовка.</p><button class="btn" id="startA">Начать</button></div>';$("#startA").onclick=startA}
+function startA(){A={l:6,al:[],doom:0,tva:0,path:[]};sceneA("s0")}
+function sceneA(id){var s=SCA[id];A.id=id;A.path.push(id);var opts=s.ch.filter(function(c){return !c.req||ST.eg.length>=8});var sc=STN[(A.path.length-1)%6];setBox(gbA,sc.r,sc.c);gbA.innerHTML='<div class="gtop"><span class="kick" style="--c:#cfd8ff">Выживешь ли ты?</span>'+liv()+'</div><div class="sc">'+s.t+'</div><div class="ch">'+opts.map(function(c,i){return '<button data-i="'+i+'">'+c.t+'</button>'}).join("")+'</div>';
+ $$(".ch button",gbA).forEach(function(b){b.onclick=function(){pickA(opts[+b.dataset.i])}})}
+function pickA(c){var d=typeof c.d=="function"?c.d(A):(c.d||0);A.l+=d;if(c.a)A.al.push(c.a);if(c.doom)A.doom=1;if(c.tva)A.tva=1;
+ gbA.innerHTML='<div class="gtop"><span class="kick" style="--c:#cfd8ff">Выживешь ли ты?</span>'+liv()+'</div><div class="res">'+c.res+(d<0?' <b>'+d+' камень</b>':"")+'<small>За кадром: '+c.fact+'</small></div><button class="btn" id="nx">Дальше</button>';
+ $("#nx").onclick=function(){if(A.l<=0||c.nx=="END")endGameA();else sceneA(c.nx)}}
+function endGameA(){var e=endA(A),col={dust:"#b5b2d0",doom:"#7dffb4",hero:"#ffd98a",surv:"#9fd2ff",tva:"#2dff9d"}[e.k];gbA.style.setProperty("--c",col);
+ var txt="Судный день: «"+e.n+"». Камней осталось "+Math.max(0,A.l)+" из 6, союзников "+A.al.length+". Сможешь лучше?";
+ var seen={},chips="";A.path.forEach(function(id){var cid=SCH[id];if(seen[cid])return;seen[cid]=1;var c=CH.filter(function(x){return x.id==cid})[0];chips+='<a href="#'+cid+'">Глава '+c.k.replace("Глава ","")+' · '+esc(c.t)+'</a>'});
+ gbA.innerHTML='<div class="end"><div class="kick" style="justify-content:center;--c:'+col+'">Твой результат</div><div class="rcard"><div class="big">'+e.n+'</div><p style="margin:10px 0 0">'+e.txt+'</p><p style="color:var(--mut);margin:8px 0 0;font-size:.9rem">Камней: '+Math.max(0,A.l)+' из 6 · Рядом с тобой: '+(A.al.length?esc(A.al.join(", ")):"никого")+'</p></div><p style="max-width:34rem;margin:18px auto 4px">Ты знаешь, чем всё кончилось. Теперь узнай почему. Вот главы, где объясняется каждый твой выбор.</p><div class="why">'+chips+'</div><div class="cta" style="margin-top:14px"><button class="btn" id="cp">Скопировать результат</button>'+(ST.eg.length>=8?'<button class="btn ghost" id="again">Вернуться в прошлое</button>':'')+'</div>'+(ST.eg.length>=8?'':'<p class="lock">Время назад не перематывается. Вернуться в этот день и пройти его заново может только тот, у кого есть допуск УВИ. Найди на странице все 8 предметов.</p>')+'</div>';
+ if($("#again"))$("#again").onclick=startA;$("#cp").onclick=function(){copy(txt,$("#cp"))}}
+function copy(t,b){var ok=function(){b.textContent="Скопировано"};try{navigator.clipboard.writeText(t).then(ok,function(){fb()})}catch(e){fb()}function fb(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok()}catch(e){}document.body.removeChild(ta)}}
+/* team */
+function startB(){B={ids:[]};setBox(gbB,"255,70,100","#ff7a8e");drawB()}
+function costB(){var c=0;ROST.forEach(function(r){if(B.ids.indexOf(r[0])>-1)c+=r[2]});return c}
+function drawB(){var c=costB(),h='<div class="budget"><span>Очки: '+c+' / '+BUD+'</span><span>В строю: '+B.ids.length+' / '+MAXT+'</span></div><div class="rost">';
+ ROST.forEach(function(r){var sel=B.ids.indexOf(r[0])>-1,dis=!sel&&(c+r[2]>BUD||B.ids.length>=MAXT);h+='<button class="rh'+(sel?" sel":"")+(dis?" dis":"")+(VAN[r[0]]?" gone":"")+'" data-id="'+r[0]+'"><div class="im"><img src="'+r[0]+'.jpg" alt=""></div><div class="in2"><b>'+r[1]+'</b>'+r[4].join(' / ')+' · сила '+r[3]+' · цена '+r[2]+'</div></button>'});
+ h+='</div><div class="cta" style="margin-top:18px"><button class="btn" id="go"'+(B.ids.length?"":" disabled")+'>Выйти против Дума</button></div><div id="bres"></div>';gbB.innerHTML=h;
+ $$(".rh",gbB).forEach(function(b){b.onclick=function(){var id=b.dataset.id,i=B.ids.indexOf(id);if(i>-1)B.ids.splice(i,1);else if(!b.classList.contains("dis"))B.ids.push(id);drawB()}});
+ $("#go").onclick=function(){var r=scoreB(B.ids);$("#bres").innerHTML='<div class="rcard"><div class="big" id="pc">0%</div><p style="margin:6px 0 0">шанс остановить Дума</p><div class="meter"><i id="mt"></i></div><p style="text-align:left;color:var(--mut);font-size:.88rem;margin:0">'+r.why.map(function(w){return "• "+w}).join("<br>")+'</p><div class="cta" style="margin-top:12px"><button class="btn ghost" id="cb">Скопировать</button></div></div>';
+  setTimeout(function(){$("#mt").style.width=r.ch+"%"},30);var n=0,iv=setInterval(function(){n+=Math.max(1,Math.round(r.ch/25));if(n>=r.ch){n=r.ch;clearInterval(iv)}$("#pc").textContent=n+"%"},35);
+  $("#cb").onclick=function(){copy("Мой отряд против Дума: "+ROST.filter(function(x){return B.ids.indexOf(x[0])>-1}).map(function(x){return x[1]}).join(", ")+". Шанс: "+r.ch+"%. Сможешь лучше?",$("#cb"))};$("#bres").scrollIntoView({behavior:"smooth",block:"nearest"})}}
+introA();startB();
+/* ---------- eggs ---------- */
+var EGGS=[
+["f","Трейлер начинается с конца «Финала»","Первые кадры: Стив Роджерс идёт к двери Пегги Картер. Именно этим моментом закончился «Финал»."],
+["f","«Украденные жизни»","Доктор Дум говорит героям: «Все вы жили украденными жизнями». Он имеет в виду Стива, Тора и других, у кого вторая жизнь после «Финала»."],
+["f","Стив зовёт Мьёльнир","Стив Роджерс призывает Мьёльнир, и Мистер Фантастик удивлён. Это отсылка к «Финалу», где Стив поднял молот Тора."],
+["f","Реактор Тони Старка","В трейлере снова появляется реактор, плывущий по воде: тот самый кадр памяти о Тони из «Финала»."],
+["f","«Ко мне, мои Люди Икс!»","Циклоп произносит свою знаменитую фразу. Журналисты отмечают: в MCU её впервые говорит один из Людей Икс."],
+["f","Дум останавливает топор Тора","Доктор Дум останавливает Громсекиру одним пальцем. Её не смог остановить даже Танос."],
+["f","Боб на заднем плане","Боб из «Громовержцев» сидит в Башне Мстителей на фоне. В трейлерах его почти не показывают."],
+["f","Кейт Бишоп и Кэсси Лэнг","Первые кадры двух молодых Мстителей: Кейт Бишоп (Хейли Стайнфелд) и дочери Скотта, Кэсси."],
+["t","Две планеты летят друг к другу","В кадре два мира приближаются к Земле. Фанаты читают это как вторжение, но какие это миры, пока неизвестно."],
+["t","Жёлтые молнии Тора","Молнии Тора в трейлере жёлтые, а не голубые. Есть версия, что это сила Одина, но подтверждения нет."]];
+$("#eggList").innerHTML=EGGS.map(function(e){return '<div class="egg rv"><span class="pill '+e[0]+'">'+(e[0]=="f"?"В трейлере":"Версия фанатов")+'</span><h4>'+esc(e[1])+'</h4><p>'+esc(e[2])+'</p></div>'}).join("");
+/* hunt */
+var IC={
+tess:'<rect x="14" y="14" width="36" height="36" rx="4" fill="none" stroke="C" stroke-width="4"/><rect x="26" y="26" width="12" height="12" fill="C"/>',
+shield:'<circle cx="32" cy="32" r="22" fill="none" stroke="C" stroke-width="5"/><circle cx="32" cy="32" r="12" fill="none" stroke="C" stroke-width="4"/><path d="M32 24l3 6h-6z" fill="C"/>',
+hammer:'<rect x="14" y="12" width="36" height="20" rx="3" fill="C"/><rect x="29" y="30" width="6" height="26" fill="C"/>',
+eye:'<circle cx="32" cy="32" r="24" fill="none" stroke="C" stroke-width="4"/><circle cx="32" cy="32" r="9" fill="C"/>',
+arc:'<circle cx="32" cy="32" r="22" fill="none" stroke="C" stroke-width="4"/><path d="M32 14v36M14 32h36" stroke="C" stroke-width="3"/><circle cx="32" cy="32" r="6" fill="C"/>',
+clock:'<circle cx="32" cy="32" r="24" fill="none" stroke="C" stroke-width="4"/><path d="M32 18v15l10 6" fill="none" stroke="C" stroke-width="4" stroke-linecap="round"/>',
+crys:'<path d="M32 6l16 22-16 30-16-30z" fill="none" stroke="C" stroke-width="4"/><path d="M16 28h32" stroke="C" stroke-width="3"/>',
+mask:'<path d="M14 14h36v18c0 14-8 22-18 26-10-4-18-12-18-26z" fill="none" stroke="C" stroke-width="4"/><path d="M22 28h8M34 28h8" stroke="C" stroke-width="4"/>'};
+var HUNT=[
+["c1","tess","#3aa8ff",84,34,"Тессеракт","Куб с камнем Пространства. Впервые появился в «Первом мстителе» (2011)."],
+["c2","eye","#2dff9d",8,60,"Глаз Агамотто","Амулет Доктора Стрэнджа. Внутри Камень Времени."],
+["c3","crys","#ff3355",84,70,"Скипетр Локи","В нём был спрятан Камень Разума. Позже он оказался во лбу Вижна."],
+["c4","shield","#3aa8ff",6,40,"Щит Капитана Америка","Сделан из вибраниума. Стив передал его Сэму в «Финале»."],
+["c5","arc","#ff8a24",84,45,"Реактор Тони Старка","На памятной модели была надпись: «Доказательство, что у Тони Старка есть сердце»."],
+["map","clock","#2dff9d",84,12,"Часы УВИ","Талисман УВИ — Мисс Минутс, мультяшные часы, которые встречают новичков."],
+["heroes","hammer","#a35bff",5,12,"Мьёльнир","Молот Тора. Поднять его может только достойный. Стив смог в «Финале»."],
+["c6","mask","#ffd23a",6,78,"Маска Дума","В комиксах он надел её после несчастного случая в лаборатории."]];
+HUNT.forEach(function(h,i){var sec=$("#"+h[0]);if(!sec)return;var b=document.createElement("button");b.className="hunt"+(ST.eg.indexOf(i)>-1?" found":"");b.style.cssText="left:"+h[3]+"%;top:"+h[4]+"%;--hc:"+h[2];b.setAttribute("aria-label","Спрятанный предмет");b.innerHTML='<svg viewBox="0 0 64 64">'+IC[h[1]].replace(/C/g,h[2])+'</svg>';
+ b.onclick=function(){if(ST.eg.indexOf(i)<0){ST.eg.push(i);save();paint()}b.classList.add("found");toast("<b>"+h[5]+" · найдено "+ST.eg.length+"/8</b>"+h[6],h[2],"255,255,255");if(ST.eg.length==8)setTimeout(function(){toast("<b>Все 8 предметов!</b>УВИ выдаёт тебе допуск.","#2dff9d","45,255,157");setTimeout(openPass,1800)},3000)};sec.appendChild(b)});
+/* ---------- finale ---------- */
+var snap=$("#snap"),und=$("#undust"),aft=$("#after");
+function checkSnap(){snap.disabled=ST.st.length<6;if(aft.hidden)$("#snapTxt").textContent=ST.st.length<6?"Камней: "+ST.st.length+" из 6. Читай главы, они загораются сами. Когда будут все шесть, перчатка твоя.":"Все шесть камней у тебя. Осталось одно движение."}
+snap.onclick=function(){
+ var slugs={};TEAMS.forEach(function(t){t.h.forEach(function(h){slugs[h[2]]=1})});ROST.forEach(function(r){slugs[r[0]]=1});
+ var all=Object.keys(slugs),rest=all.filter(function(s){return REAL.indexOf(s)<0}).sort(function(){return Math.random()-.5});
+ VAN={};REAL.forEach(function(s){VAN[s]=1});rest.slice(0,Math.max(0,Math.floor(all.length/2)-REAL.length)).forEach(function(s){VAN[s]=1});
+ B.ids=B.ids.filter(function(id){return !VAN[id]});
+ var els=$$(".step,.card,.egg,.stat,.know");els.sort(function(){return Math.random()-.5});els=els.slice(0,Math.floor(els.length/2));
+ $$(".hc,.rh").forEach(function(e){if(VAN[e.dataset.s||e.dataset.id])els.push(e)});
+ els.forEach(function(e){e.classList.add("dust");setTimeout(function(){e.classList.add("gone")},1500)});
+ setTimeout(function(){drawB()},1600);
+ var names={bucky:"Баки",sam:"Сэм",shuri:"Шури",yelena:"Елена"};
+ $("#vanTxt").textContent="Баки, Сэм, Шури и Елена исчезли по-настоящему: в фильме их стёрло щелчком Таноса. Остальных мы выбрали наугад, как это сделал он.";
+ flash("#a98bff");snap.hidden=true;aft.hidden=false;$("#snapTxt").hidden=true};
+$("#up").onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};
+und.onclick=function(){VAN={};$$(".dust").forEach(function(e){e.classList.remove("dust","gone")});showTeam(curT);drawB();aft.hidden=true;snap.hidden=false;$("#snapTxt").hidden=false;checkSnap()};
+$("#rst").onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+/* ---------- world / scroll ---------- */
+var scenes={};$$(".scene").forEach(function(s){scenes[s.dataset.w]=s});
+var curW=null,SECS=$$("[data-world]"),LK=$$("#links a");
+function setW(w){if(w===curW)return;curW=w;for(var k in scenes)scenes[k].classList.toggle("on",k===w)}
+var tk=0;function onS(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var mid=innerHeight*.5,cur=SECS[0];for(var i=0;i<SECS.length;i++){var r=SECS[i].getBoundingClientRect();if(r.top<=mid&&r.bottom>mid){cur=SECS[i];$("#world").style.setProperty("--z",(1+Math.min(1,Math.max(0,(mid-r.top)/r.height))*.14).toFixed(3));break}}
+ setW(cur.dataset.world);var nv=cur.dataset.nav||cur.id;LK.forEach(function(a){a.classList.toggle("act",a.getAttribute("href")==="#"+nv)})})}
+addEventListener("scroll",onS,{passive:true});addEventListener("resize",onS);
+/* reveal + unlock */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+$$(".rv").forEach(function(e){io.observe(e)});
+var uo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.closest("section").id,c=CH.filter(function(x){return x.id===id})[0];if(c)unlock(c.st);uo.unobserve(e.target)}})},{threshold:.3});
+$$(".know").forEach(function(e){uo.observe(e)});
+/* ---------- decor ---------- */
+(function(){var c=$("#stars"),x=c.getContext("2d");function d(){var w=c.width=innerWidth,h=c.height=innerHeight;x.clearRect(0,0,w,h);for(var i=0;i<260;i++){x.globalAlpha=Math.random()*.8+.2;x.fillStyle=["#fff","#cfe3ff","#ffe9c9"][i%3];x.beginPath();x.arc(Math.random()*w,Math.random()*h,Math.random()*1.4+.2,0,7);x.fill()}}d();var t;addEventListener("resize",function(){clearTimeout(t);t=setTimeout(d,250)})})();
+(function(){var e=$("#embers"),g=$("#glints"),h="";for(var i=0;i<18;i++)h+='<i class="ember" style="left:'+(Math.random()*100)+'%;animation-duration:'+(6+Math.random()*8)+'s;animation-delay:-'+(Math.random()*10)+'s"></i>';e.innerHTML=h;h="";for(i=0;i<14;i++)h+='<i class="glint" style="left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;animation-delay:-'+(Math.random()*3)+'s"></i>';g.innerHTML=h})();
+/* countdown */
+var T=new Date("2026-12-18T00:00:00+03:00").getTime();function tick(){var d=T-Date.now();if(d<0){$("#count").innerHTML='<div style="min-width:0;padding:12px 20px"><b style="font-size:1.4rem">Фильм уже в кино</b></div>';return}$("#cd").textContent=Math.floor(d/864e5);$("#ch").textContent=Math.floor(d/36e5)%24;$("#cm").textContent=Math.floor(d/6e4)%60;$("#cs").textContent=Math.floor(d/1e3)%60}tick();setInterval(tick,1000);
+/* restore */
+paint();onS();
+
+/* ---------- pass ---------- */
+function openPass(){
+ if(!ST.pn){ST.pn=Math.floor(1000+Math.random()*9000);save()}
+ var d=new Date().toLocaleDateString("ru-RU"),s={c:"#2dff9d",r:"45,255,157"};
+ function txt(){return "ДОПУСК УВИ № "+ST.pn+"\nАгент: "+(ST.nm||"без имени")+"\nУровень: Хранитель деталей\nНайдено: 8 из 8, камней: "+ST.st.length+" из 6\nВыдан: "+d}
+ openModal('<div class="mt" style="padding-top:28px"><div class="pass"><div class="ph1">Управление временными изменениями</div><div class="ph2">Допуск УВИ</div><div class="ph3">№ '+ST.pn+'</div><div class="pn" id="pnm">'+esc(ST.nm||"Без имени")+'</div><div class="pr"><span>Уровень</span><b>Хранитель деталей</b></div><div class="pr"><span>Найдено</span><b>8 из 8</b></div><div class="pr"><span>Камней</span><b id="pst">'+ST.st.length+' из 6</b></div><div class="pr"><span>Выдан</span><b>'+d+'</b></div></div><input class="pin" id="pin" maxlength="24" placeholder="Впиши своё имя" value="'+esc(ST.nm||"")+'"><div class="cta" style="margin-top:14px"><button class="btn" id="pcp">Скопировать допуск</button></div><p style="color:var(--mut);font-size:.85rem;text-align:center;margin:12px 0 0">А в тесте «Выживешь ли ты?» теперь есть скрытая концовка.</p></div>',s);
+ $("#pin").oninput=function(){ST.nm=this.value.trim();save();$("#pnm").textContent=ST.nm||"Без имени"};
+ $("#pcp").onclick=function(){copy(txt(),$("#pcp"))}}
+$("#openPass").onclick=openPass;
+$("#eggc").onclick=function(){if(ST.eg.length>=8)openPass()};
+paint();
+
+$("#openPass2").onclick=openPass;
+$("#backPast").onclick=function(){$("#test").scrollIntoView({behavior:"smooth"});flash("#2dff9d");setTimeout(startA,700)};
+</script>
+
+</body>
+</html>
