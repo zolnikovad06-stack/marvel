@@ -23,8 +23,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));position:relative;z-index:3}
 /* ---------- WORLD ---------- */
 #world{position:fixed;inset:0;z-index:0;overflow:hidden;background:var(--bg);pointer-events:none}
-.scene{position:absolute;inset:-7%;opacity:0;transition:opacity 1.3s ease;transform:scale(var(--z,1));will-change:opacity,transform}
-.scene.on{opacity:1}
+.scene{position:absolute;inset:-7%;opacity:0;visibility:hidden;transition:opacity 1.3s ease,visibility 0s 1.3s;transform:scale(var(--z,1))}
+.scene.on{opacity:1;visibility:visible;transition-delay:0s;will-change:opacity,transform}
 .scene:not(.on) *{animation-play-state:paused!important}
 .scene img.f{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;max-width:none}
 .rst{background:var(--glass);border:1px solid var(--line);border-radius:999px;color:var(--fg);font-size:.9rem;font-weight:600;padding:12px 22px;margin:18px 0 34px}.rst:hover{border-color:#fff}
@@ -291,6 +291,8 @@ footer{padding:40px 0 90px;color:var(--mut);font-size:.82rem;text-align:center}
 .hero{justify-content:flex-end}
 @media (max-width:760px){.herobg{height:56svh}}
 .herobg{top:72px}.herobg img{object-position:50% 0}
+@media (max-width:760px){.neb{animation:none}.cl2{display:none}.kb{animation-duration:40s}}
+@media (prefers-reduced-motion:reduce){.kb,.neb,.cl1,.cl2{animation:none}}
 </style>
 <div id="world" aria-hidden="true">
   <div class="scene" data-w="space"><canvas id="stars"></canvas><i class="neb n1"></i><i class="neb n2"></i><i class="neb n3"></i></div>
@@ -538,7 +540,7 @@ CH.forEach(function(c,ci){
  if(c.doom){chHTML+=DOOM()}else{
   chHTML+='<div class="steps">';
   c.steps.forEach(function(p){
-   chHTML+='<article class="step rv"><div class="pic"'+(p.img?' style="--bg:url('+p.img+')"':'')+'>'+(p.img?'<img src="'+p.img+'" alt="" loading="eager">':PH(p.ph||p.h))+'</div><div class="tx"><span class="tag">'+p.k+'</span><h4>'+esc(p.h)+'</h4><p>'+p.tx+'</p>'+(p.extra?EXTRA(p.extra):"")+'</div></article>';
+   chHTML+='<article class="step rv"><div class="pic"'+(p.img?' style="--bg:url('+p.img+')"':'')+'>'+(p.img?'<img src="'+p.img+'" alt="" loading="lazy" decoding="async">':PH(p.ph||p.h))+'</div><div class="tx"><span class="tag">'+p.k+'</span><h4>'+esc(p.h)+'</h4><p>'+p.tx+'</p>'+(p.extra?EXTRA(p.extra):"")+'</div></article>';
   });
   chHTML+='</div><div class="know rv"><b>Не смотрел? Достаточно знать</b>'+c.know+'</div>';
  }
@@ -578,7 +580,7 @@ var MAP=[
 ["2025","«Фантастическая четвёрка»: гости","m-ff.jpg","Семья учёных из другого мира. В конце фильма мельком показан Дум.",1],
 ["18.12.2026","«Судный день»: Дум","m-doom.jpg","Все нити сходятся. Что будет дальше, покажет фильм.",2]];
 var mh='<div class="kick rv" style="--c:#2dff9d">Хронология простыми словами</div><h2 class="t3d rv" data-t="Нити" style="--rgb:45,255,157;margin-top:10px">Нити</h2><p class="lead rv" style="margin-top:14px">Как мы дошли до Дума. Нажимай на станции, чтобы развернуть.</p><div class="metro">';
-MAP.forEach(function(m,i){var s=STN[m[4]];mh+='<div class="stat rv" style="--c:'+s.c+';--rgb:'+s.r+'"><button><span class="yr">'+m[0]+'</span><span class="tt">'+m[1]+'</span><span class="ar">›</span></button><div class="body"><div class="pic" style="--bg:url('+m[2]+')"><img src="'+m[2]+'" alt=""></div><p>'+m[3]+'</p></div></div>'});
+MAP.forEach(function(m,i){var s=STN[m[4]];mh+='<div class="stat rv" style="--c:'+s.c+';--rgb:'+s.r+'"><button><span class="yr">'+m[0]+'</span><span class="tt">'+m[1]+'</span><span class="ar">›</span></button><div class="body"><div class="pic" style="--bg:url('+m[2]+')"><img src="'+m[2]+'" alt="" loading="lazy" decoding="async"></div><p>'+m[3]+'</p></div></div>'});
 mh+='</div>';$("#mapw").innerHTML=mh;
 $$(".stat>button").forEach(function(b){b.onclick=function(){b.parentNode.classList.toggle("open")}});fitPics();
 /* ---------- heroes ---------- */
@@ -588,8 +590,8 @@ hh+='</div><p id="tmsg" style="color:var(--mut)"></p><div class="hgrid" id="hgri
 $("#heroesw").innerHTML=hh;
 var VAN={},REAL=["bucky","sam","shuri","yelena"],curT=0;
 function showTeam(i){curT=i;var t=TEAMS[i],s=STN[t.st];$("#heroes").style.setProperty("--c",s.c);$("#heroes").style.setProperty("--rgb",s.r);$$(".tab").forEach(function(b){b.classList.toggle("on",+b.dataset.i===i)});$("#tmsg").textContent=t.t;
- $("#hgrid").innerHTML=t.h.map(function(h,hi){return '<button class="hc'+(VAN[h[2]]?' gone':'')+'" data-s="'+h[2]+'" data-h="'+hi+'" style="--c:'+s.c+';--rgb:'+s.r+'"><div class="im"><img src="'+h[2]+'.jpg" alt=""></div><div class="nm"><b>'+esc(h[0])+'</b><span>'+esc(h[1])+'</span></div></button>'}).join("");
- $$(".hc").forEach(function(b){b.onclick=function(){var h=t.h[+b.dataset.h];openModal('<div class="mi"><img src="'+h[2]+'.jpg" alt=""></div><div class="mt"><span class="tag">'+esc(t.n)+'</span><h3 class="t3d s" data-t="'+esc(h[0])+'" style="--rgb:'+s.r+'">'+esc(h[0])+'</h3><p style="margin:12px 0 6px;color:var(--mut)">Играет: '+esc(h[1])+'</p><p>'+esc(h[3])+'</p></div>',s)}})}
+ $("#hgrid").innerHTML=t.h.map(function(h,hi){return '<button class="hc'+(VAN[h[2]]?' gone':'')+'" data-s="'+h[2]+'" data-h="'+hi+'" style="--c:'+s.c+';--rgb:'+s.r+'"><div class="im"><img src="'+h[2]+'.jpg" alt="" loading="lazy" decoding="async"></div><div class="nm"><b>'+esc(h[0])+'</b><span>'+esc(h[1])+'</span></div></button>'}).join("");
+ $$(".hc").forEach(function(b){b.onclick=function(){var h=t.h[+b.dataset.h];openModal('<div class="mi"><img src="'+h[2]+'.jpg" alt="" loading="lazy" decoding="async"></div><div class="mt"><span class="tag">'+esc(t.n)+'</span><h3 class="t3d s" data-t="'+esc(h[0])+'" style="--rgb:'+s.r+'">'+esc(h[0])+'</h3><p style="margin:12px 0 6px;color:var(--mut)">Играет: '+esc(h[1])+'</p><p>'+esc(h[3])+'</p></div>',s)}})}
 $$(".tab").forEach(function(b){b.onclick=function(){showTeam(+b.dataset.i)}});showTeam(0);
 function openModal(html,s){var m=$("#modal"),b=$("#mbox");b.innerHTML='<button class="x" aria-label="Закрыть">×</button>'+html;m.style.setProperty("--c",s.c);m.style.setProperty("--rgb",s.r);m.classList.add("on");$(".x",b).onclick=closeM}
 function closeM(){$("#modal").classList.remove("on")}
@@ -616,7 +618,7 @@ function copy(t,b){var ok=function(){b.textContent="Скопировано"};try
 function startB(){B={ids:[]};setBox(gbB,"255,70,100","#ff7a8e");drawB()}
 function costB(){var c=0;ROST.forEach(function(r){if(B.ids.indexOf(r[0])>-1)c+=r[2]});return c}
 function drawB(){var c=costB(),h='<div class="budget"><span>Очки: '+c+' / '+BUD+'</span><span>В строю: '+B.ids.length+' / '+MAXT+'</span></div><div class="rost">';
- ROST.forEach(function(r){var sel=B.ids.indexOf(r[0])>-1,dis=!sel&&(c+r[2]>BUD||B.ids.length>=MAXT);h+='<button class="rh'+(sel?" sel":"")+(dis?" dis":"")+(VAN[r[0]]?" gone":"")+'" data-id="'+r[0]+'"><div class="im"><img src="'+r[0]+'.jpg" alt=""></div><div class="in2"><b>'+r[1]+'</b>'+r[4].join(' / ')+' · сила '+r[3]+' · цена '+r[2]+'</div></button>'});
+ ROST.forEach(function(r){var sel=B.ids.indexOf(r[0])>-1,dis=!sel&&(c+r[2]>BUD||B.ids.length>=MAXT);h+='<button class="rh'+(sel?" sel":"")+(dis?" dis":"")+(VAN[r[0]]?" gone":"")+'" data-id="'+r[0]+'"><div class="im"><img src="'+r[0]+'.jpg" alt="" loading="lazy" decoding="async"></div><div class="in2"><b>'+r[1]+'</b>'+r[4].join(' / ')+' · сила '+r[3]+' · цена '+r[2]+'</div></button>'});
  h+='</div><div class="cta" style="margin-top:18px"><button class="btn" id="go"'+(B.ids.length?"":" disabled")+'>Выйти против Дума</button></div><div id="bres"></div>';gbB.innerHTML=h;
  $$(".rh",gbB).forEach(function(b){b.onclick=function(){var id=b.dataset.id,i=B.ids.indexOf(id);if(i>-1)B.ids.splice(i,1);else if(!b.classList.contains("dis"))B.ids.push(id);drawB()}});
  $("#go").onclick=function(){var r=scoreB(B.ids);$("#bres").innerHTML='<div class="rcard"><div class="big" id="pc">0%</div><p style="margin:6px 0 0">шанс остановить Дума</p><div class="meter"><i id="mt"></i></div><p style="text-align:left;color:var(--mut);font-size:.88rem;margin:0">'+r.why.map(function(w){return "• "+w}).join("<br>")+'</p><div class="cta" style="margin-top:12px"><button class="btn ghost" id="cb">Скопировать</button></div></div>';
@@ -679,7 +681,7 @@ $("#rst").onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}location
 var scenes={};$$(".scene").forEach(function(s){scenes[s.dataset.w]=s});
 var curW=null,SECS=$$("[data-world]"),LK=$$("#links a");
 function setW(w){if(w===curW)return;curW=w;for(var k in scenes)scenes[k].classList.toggle("on",k===w)}
-var tk=0;function onS(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var mid=innerHeight*.5,cur=SECS[0];for(var i=0;i<SECS.length;i++){var r=SECS[i].getBoundingClientRect();if(r.top<=mid&&r.bottom>mid){cur=SECS[i];$("#world").style.setProperty("--z",(1+Math.min(1,Math.max(0,(mid-r.top)/r.height))*.14).toFixed(3));break}}
+var tk=0;function onS(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var mid=innerHeight*.5,cur=SECS[0];for(var i=0;i<SECS.length;i++){var r=SECS[i].getBoundingClientRect();if(r.top<=mid&&r.bottom>mid){cur=SECS[i];$("#world").style.setProperty("--z",(1+Math.min(1,Math.max(0,(mid-r.top)/r.height))*.14).toFixed(2));break}}
  setW(cur.dataset.world);var nv=cur.dataset.nav||cur.id;LK.forEach(function(a){a.classList.toggle("act",a.getAttribute("href")==="#"+nv)})})}
 addEventListener("scroll",onS,{passive:true});addEventListener("resize",onS);
 /* reveal + unlock */
