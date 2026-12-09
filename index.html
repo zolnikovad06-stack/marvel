@@ -293,6 +293,19 @@ footer{padding:40px 0 90px;color:var(--mut);font-size:.82rem;text-align:center}
 .herobg{top:72px}.herobg img{object-position:50% 0}
 @media (max-width:760px){.neb{animation:none}.cl2{display:none}.kb{animation-duration:40s}}
 @media (prefers-reduced-motion:reduce){.kb,.neb,.cl1,.cl2{animation:none}}
+/* ---- lite mode for phones/tablets: no endless animations, no zoom layers ---- */
+@media (max-width:900px),(pointer:coarse){
+.kb,.neb,.cl1,.cl2,.zap,.smoke,.ember,.glint,.flash,.herobg img{animation:none!important}
+.cl2,.ember,.smoke,.zap{display:none!important}
+.scene{inset:0;transform:none!important;will-change:auto!important}
+#world{contain:strict}
+.mv.a,.mv.b{filter:none!important}
+.mv.a{text-shadow:0 3px 0 rgba(0,0,0,.8)}
+.mv.b{text-shadow:0 0 14px rgba(50,255,130,.7),0 3px 0 rgba(0,0,0,.8)}
+.rv{transform:translate3d(0,24px,0);transition-duration:.5s}.rv.in{transform:none}
+.hc,.rh{transition:none}
+.hunt{animation:none!important;box-shadow:0 0 12px rgba(255,255,255,.25)}
+}
 </style>
 <div id="world" aria-hidden="true">
   <div class="scene" data-w="space"><canvas id="stars"></canvas><i class="neb n1"></i><i class="neb n2"></i><i class="neb n3"></i></div>
@@ -678,10 +691,10 @@ $("#up").onclick=function(){window.scrollTo({top:0,behavior:"smooth"})};
 und.onclick=function(){VAN={};$$(".dust").forEach(function(e){e.classList.remove("dust","gone")});showTeam(curT);drawB();aft.hidden=true;snap.hidden=false;$("#snapTxt").hidden=false;checkSnap()};
 $("#rst").onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
 /* ---------- world / scroll ---------- */
-var scenes={};$$(".scene").forEach(function(s){scenes[s.dataset.w]=s});
+var LITE=matchMedia("(max-width:900px),(pointer:coarse)").matches;var scenes={};$$(".scene").forEach(function(s){scenes[s.dataset.w]=s});
 var curW=null,SECS=$$("[data-world]"),LK=$$("#links a");
 function setW(w){if(w===curW)return;curW=w;for(var k in scenes)scenes[k].classList.toggle("on",k===w)}
-var tk=0;function onS(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var mid=innerHeight*.5,cur=SECS[0];for(var i=0;i<SECS.length;i++){var r=SECS[i].getBoundingClientRect();if(r.top<=mid&&r.bottom>mid){cur=SECS[i];$("#world").style.setProperty("--z",(1+Math.min(1,Math.max(0,(mid-r.top)/r.height))*.14).toFixed(2));break}}
+var tk=0;function onS(){if(tk)return;tk=requestAnimationFrame(function(){tk=0;var mid=innerHeight*.5,cur=SECS[0];for(var i=0;i<SECS.length;i++){var r=SECS[i].getBoundingClientRect();if(r.top<=mid&&r.bottom>mid){cur=SECS[i];if(!LITE)$("#world").style.setProperty("--z",(1+Math.min(1,Math.max(0,(mid-r.top)/r.height))*.14).toFixed(2));break}}
  setW(cur.dataset.world);var nv=cur.dataset.nav||cur.id;LK.forEach(function(a){a.classList.toggle("act",a.getAttribute("href")==="#"+nv)})})}
 addEventListener("scroll",onS,{passive:true});addEventListener("resize",onS);
 /* reveal + unlock */
